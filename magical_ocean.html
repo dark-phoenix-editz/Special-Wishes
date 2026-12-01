@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Magical Ocean Adventure 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+
+    background:
+        radial-gradient(ellipse at 50% 100%, #075b91 0%, transparent 55%),
+        linear-gradient(180deg, #020b29, #031c48, #042e61);
+}
+
+/* BACKGROUND EFFECTS */
+
+#background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* FALLING HEARTS */
+
+.falling-heart {
+    position: absolute;
+    top: -40px;
+    color: #54caff;
+    text-shadow: 0 0 8px #168cff, 0 0 18px #54caff;
+    animation: heartFall linear forwards;
+}
+
+@keyframes heartFall {
+    0% {
+        transform: translateY(-40px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% { opacity: 0.7; }
+
+    90% { opacity: 0.7; }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* BUBBLES */
+
+.bubble {
+    position: absolute;
+    bottom: -50px;
+    border: 1px solid rgba(160, 230, 255, 0.6);
+    border-radius: 50%;
+    background: rgba(100, 210, 255, 0.08);
+    box-shadow: inset 0 0 10px #54caff;
+    animation: bubbleUp linear forwards;
+}
+
+@keyframes bubbleUp {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+
+    15% { opacity: 0.7; }
+
+    100% {
+        transform: translateY(-115vh) translateX(35px);
+        opacity: 0;
+    }
+}
+
+/* JELLYFISH */
+
+.jellyfish {
+    position: fixed;
+    font-size: 45px;
+    opacity: 0.65;
+    filter: drop-shadow(0 0 15px #35caff);
+    animation: jellyFloat 7s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.jelly1 {
+    top: 23%;
+    left: 5%;
+}
+
+.jelly2 {
+    top: 55%;
+    right: 5%;
+    animation-delay: 2s;
+    font-size: 35px;
+}
+
+.jelly3 {
+    top: 75%;
+    left: 17%;
+    animation-delay: 4s;
+    font-size: 30px;
+}
+
+@keyframes jellyFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-35px) rotate(8deg);
+    }
+}
+
+/* MAIN CONTENT */
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 100vh;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(25px, 5vw, 43px);
+    color: #b9edff;
+    text-shadow: 0 0 12px #00aaff, 0 0 30px #0077ff;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #c5eaff;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* PEARL COUNTER */
+
+.counter {
+    display: inline-block;
+    padding: 11px 25px;
+    margin-bottom: 30px;
+    border: 1px solid #50cfff;
+    border-radius: 30px;
+    background: rgba(0, 35, 80, 0.65);
+    box-shadow: 0 0 15px #008cff;
+    color: #d5f5ff;
+    font-weight: 600;
+}
+
+/* OCEAN AREA */
+
+.ocean {
+    position: relative;
+    width: min(850px, 100%);
+    min-height: 390px;
+    margin: auto;
+
+    border: 1px solid rgba(90, 210, 255, 0.3);
+    border-radius: 30px;
+
+    background:
+        radial-gradient(ellipse at 50% 100%,
+        rgba(0, 170, 255, 0.2), transparent 65%),
+        rgba(0, 20, 55, 0.35);
+
+    box-shadow:
+        inset 0 0 40px rgba(0, 160, 255, 0.12),
+        0 0 25px rgba(0, 140, 255, 0.15);
+
+    overflow: hidden;
+}
+
+/* OCEAN LIGHT */
+
+.ocean::before {
+    content: "";
+    position: absolute;
+    top: -100px;
+    left: 30%;
+    width: 40%;
+    height: 450px;
+    background: linear-gradient(
+        180deg,
+        rgba(80, 210, 255, 0.13),
+        transparent
+    );
+    transform: rotate(15deg);
+    filter: blur(20px);
+    pointer-events: none;
+}
+
+/* SHELLS */
+
+.shell {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 42px;
+
+    border: 1px solid rgba(150, 230, 255, 0.6);
+    border-radius: 50%;
+
+    background: radial-gradient(circle, #12639b, #052b61);
+
+    box-shadow:
+        0 0 15px #00aaff,
+        inset 0 0 15px #168cff;
+
+    cursor: pointer;
+    transition: 0.35s;
+
+    animation: shellFloat 3s ease-in-out infinite;
+    z-index: 3;
+}
+
+.shell:hover {
+    transform: scale(1.18);
+    box-shadow: 0 0 30px #52d5ff;
+}
+
+.shell.collected {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.8);
+}
+
+@keyframes shellFloat {
+    0%, 100% {
+        margin-top: 0;
+    }
+
+    50% {
+        margin-top: -13px;
+    }
+}
+
+/* SHELL POSITIONS */
+
+.shell1 {
+    top: 12%;
+    left: 12%;
+}
+
+.shell2 {
+    top: 15%;
+    left: 43%;
+    animation-delay: 0.5s;
+}
+
+.shell3 {
+    top: 12%;
+    right: 12%;
+    animation-delay: 1s;
+}
+
+.shell4 {
+    bottom: 15%;
+    left: 25%;
+    animation-delay: 1.5s;
+}
+
+.shell5 {
+    bottom: 15%;
+    right: 25%;
+    animation-delay: 2s;
+}
+
+/* MESSAGE BOX */
+
+.message-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+
+    width: min(380px, 90%);
+    padding: 30px 23px;
+
+    background: rgba(2, 22, 58, 0.96);
+    border: 1px solid #51caff;
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 25px #008cff,
+        inset 0 0 20px rgba(0, 140, 255, 0.2);
+
+    z-index: 10;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.35s;
+}
+
+.message-box.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.message-box h2 {
+    font-family: 'Cinzel', serif;
+    color: #9ce7ff;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.message-box p {
+    color: #d9f3ff;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.close-btn {
+    margin-top: 20px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(90deg, #0077ff, #16caff);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 0 15px #008cff;
+}
+
+/* TREASURE CHEST */
+
+.treasure-section {
+    display: none;
+    margin: 35px auto 0;
+    animation: reveal 1s ease forwards;
+}
+
+.treasure-section.show {
+    display: block;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.treasure {
+    display: inline-block;
+    font-size: 100px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 18px #00baff);
+    animation: chestFloat 2s ease-in-out infinite;
+    transition: 0.3s;
+}
+
+.treasure:hover {
+    transform: scale(1.15);
+}
+
+@keyframes chestFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.treasure-text {
+    color: #b8eaff;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+/* FINAL MESSAGE */
+
+.final-message {
+    display: none;
+    width: min(600px, 95%);
+    margin: 30px auto;
+    padding: 30px 25px;
+
+    background: rgba(2, 25, 65, 0.9);
+    border: 1px solid #58d5ff;
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 25px #008cff,
+        inset 0 0 20px rgba(0, 160, 255, 0.15);
+
+    animation: reveal 1s ease forwards;
+}
+
+.final-message.show {
+    display: block;
+}
+
+.final-message h2 {
+    font-family: 'Cinzel', serif;
+    color: #b6edff;
+    font-size: 25px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 12px #008cff;
+}
+
+.final-message p {
+    color: #d8f3ff;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* NEXT BUTTON */
+
+.next-btn {
+    display: none;
+    margin: 25px auto 0;
+    padding: 13px 35px;
+
+    border: 1px solid #8ce5ff;
+    border-radius: 30px;
+
+    color: white;
+    background: linear-gradient(90deg, #006bdb, #00baff);
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 20px #008cff;
+    transition: 0.3s;
+}
+
+.next-btn.show {
+    display: inline-block;
+}
+
+.next-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px #00c8ff;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+    .ocean {
+        min-height: 440px;
+    }
+
+    .shell {
+        width: 62px;
+        height: 62px;
+        font-size: 35px;
+    }
+
+    .shell1 {
+        top: 12%;
+        left: 8%;
+    }
+
+    .shell2 {
+        top: 13%;
+        left: 43%;
+    }
+
+    .shell3 {
+        top: 12%;
+        right: 8%;
+    }
+
+    .shell4 {
+        bottom: 13%;
+        left: 14%;
+    }
+
+    .shell5 {
+        bottom: 13%;
+        right: 14%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="background"></div>
+
+<!-- FLOATING JELLYFISH -->
+
+<div class="jellyfish jelly1">🪼</div>
+<div class="jellyfish jelly2">🪼</div>
+<div class="jellyfish jelly3">🪼</div>
+
+<div class="container">
+
+    <h1>MAGICAL OCEAN</h1>
+
+    <p class="subtitle">
+        Dive into the magical ocean and discover hidden wishes ✨
+    </p>
+
+    <div class="counter">
+        🦪 Pearls Collected: <span id="pearlCount">0</span> / 5
+    </div>
+
+    <!-- OCEAN -->
+
+    <div class="ocean">
+
+        <button class="shell shell1" onclick="collectShell(0)">🐚</button>
+
+        <button class="shell shell2" onclick="collectShell(1)">🐚</button>
+
+        <button class="shell shell3" onclick="collectShell(2)">🐚</button>
+
+        <button class="shell shell4" onclick="collectShell(3)">🐚</button>
+
+        <button class="shell shell5" onclick="collectShell(4)">🐚</button>
+
+    </div>
+
+    <!-- TREASURE CHEST -->
+
+    <div class="treasure-section" id="treasureSection">
+
+        <h2 style="font-family:Cinzel;color:#aeeaff;margin-bottom:15px;">
+            YOU FOUND THE OCEAN TREASURE!
+        </h2>
+
+        <div class="treasure" onclick="openTreasure()">
+            🎁
+        </div>
+
+        <p class="treasure-text">
+            Tap the magical treasure to unlock your surprise!
+        </p>
+
+    </div>
+
+    <!-- PERSONALIZED MESSAGE -->
+
+    <div class="final-message" id="finalMessage">
+
+        <h2>✨ A SPECIAL TREASURE ✨</h2>
+
+        <p id="birthdayMessage"></p>
+
+        <p style="margin-top:15px;color:#76dfff;">
+            May your life always shine as beautifully as these magical ocean stars! 💙
+        </p>
+
+    </div>
+
+    <button class="next-btn" id="nextButton" onclick="goNext()">
+        NEXT ADVENTURE ➜
+    </button>
+
+</div>
+
+<!-- SHELL MESSAGE POPUP -->
+
+<div class="message-box" id="messageBox">
+
+    <h2 id="messageTitle">A Magical Wish</h2>
+
+    <p id="messageText"></p>
+
+    <button class="close-btn" onclick="closeMessage()">
+        COLLECT PEARL ✨
+    </button>
+
+</div>
+
+<script>
+
+/* USER NAME */
+
+const birthdayName =
+    sessionStorage.getItem("birthdayUserName") || "Birthday Star";
+
+
+/* BACKGROUND ELEMENTS */
+
+const background = document.getElementById("background");
+
+
+/* FALLING HEARTS */
+
+function createHeart() {
+
+    const heart = document.createElement("span");
+
+    heart.className = "falling-heart";
+    heart.innerHTML = "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (12 + Math.random() * 22) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 7) + "s";
+
+    background.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 13000);
+}
+
+setInterval(createHeart, 350);
+
+
+/* BUBBLES */
+
+function createBubble() {
+
+    const bubble = document.createElement("span");
+
+    bubble.className = "bubble";
+
+    const size = 8 + Math.random() * 25;
+
+    bubble.style.width = size + "px";
+    bubble.style.height = size + "px";
+    bubble.style.left = Math.random() * 100 + "vw";
+
+    bubble.style.animationDuration =
+        (6 + Math.random() * 7) + "s";
+
+    background.appendChild(bubble);
+
+    setTimeout(() => bubble.remove(), 14000);
+}
+
+setInterval(createBubble, 450);
+
+
+/* SHELL MESSAGES */
+
+const wishes = [
+
+    {
+        title: "A World of Happiness 💙",
+        text: "May your days be filled with endless happiness, beautiful moments and wonderful memories. You deserve all the good things life has to offer!"
+    },
+
+    {
+        title: "A Star That Shines ✨",
+        text: "Never stop shining! Keep following your dreams, discovering new things and making every moment special."
+    },
+
+    {
+        title: "Endless Adventures 🌊",
+        text: "May every new day bring exciting adventures, unexpected happiness and countless reasons to smile."
+    },
+
+    {
+        title: "A Magical Future 🌟",
+        text: "May your future be brighter than the stars, filled with success, peace and everything you wish for."
+    },
+
+    {
+        title: "A Precious Pearl 🦪",
+        text: "Some moments become beautiful memories, and some people make those memories unforgettable. Keep being wonderful!"
+    }
+
+];
+
+
+/* COLLECTING SHELLS */
+
+let collected = 0;
+
+let currentShell = null;
+
+const shells = document.querySelectorAll(".shell");
+
+function collectShell(index) {
+
+    const shell = shells[index];
+
+    if (shell.classList.contains("collected")) {
+        return;
+    }
+
+    currentShell = shell;
+
+    document.getElementById("messageTitle").innerText =
+        wishes[index].title;
+
+    document.getElementById("messageText").innerText =
+        wishes[index].text;
+
+    document.getElementById("messageBox").classList.add("show");
+
+}
+
+
+/* CLOSE MESSAGE AND COLLECT PEARL */
+
+function closeMessage() {
+
+    if (!currentShell) return;
+
+    if (!currentShell.classList.contains("collected")) {
+
+        currentShell.classList.add("collected");
+
+        collected++;
+
+        document.getElementById("pearlCount").innerText =
+            collected;
+
+        createPearlEffect();
+
+    }
+
+    document.getElementById("messageBox").classList.remove("show");
+
+    currentShell = null;
+
+    if (collected === 5) {
+
+        setTimeout(() => {
+
+            document.getElementById("treasureSection")
+                .classList.add("show");
+
+        }, 700);
+
+    }
+
+}
+
+
+/* PEARL PARTICLE EFFECT */
+
+function createPearlEffect() {
+
+    for (let i = 0; i < 12; i++) {
+
+        const pearl = document.createElement("span");
+
+        pearl.innerHTML = "✨";
+
+        pearl.style.position = "fixed";
+        pearl.style.left = (45 + Math.random() * 10) + "vw";
+        pearl.style.top = (40 + Math.random() * 20) + "vh";
+        pearl.style.fontSize = "20px";
+        pearl.style.pointerEvents = "none";
+        pearl.style.zIndex = "20";
+
+        document.body.appendChild(pearl);
+
+        pearl.animate([
+            {
+                transform: "translateY(0) scale(0.5)",
+                opacity: 1
+            },
+            {
+                transform: `translate(${Math.random()*160-80}px,-120px) scale(1.5)`,
+                opacity: 0
+            }
+        ], {
+            duration: 1100,
+            easing: "ease-out"
+        });
+
+        setTimeout(() => pearl.remove(), 1200);
+
+    }
+
+}
+
+
+/* OPEN TREASURE */
+
+function openTreasure() {
+
+    document.querySelector(".treasure").innerHTML = "💎";
+
+    document.querySelector(".treasure-text").innerText =
+        "Your magical treasure has been unlocked!";
+
+    const message = document.getElementById("finalMessage");
+
+    document.getElementById("birthdayMessage").innerText =
+        `Dear ${birthdayName}, may your journey always be filled with happiness, beautiful surprises and unforgettable adventures. You are truly special, and this little underwater world was created to make your birthday even more magical. Keep shining! 💙`;
+
+    message.classList.add("show");
+
+    createPearlEffect();
+
+    setTimeout(() => {
+
+        document.getElementById("nextButton")
+            .classList.add("show");
+
+    }, 2500);
+
+}
+
+
+/* NEXT PAGE */
+
+function goNext() {
+
+    window.location.href = "next_adventure.html";
+
+}
+
+</script>
+
+</body>
+</html>
