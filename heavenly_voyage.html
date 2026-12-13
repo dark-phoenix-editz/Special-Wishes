@@ -1,0 +1,1290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Heavenly Voyage 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =================================
+   BASIC SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #02091e;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* =================================
+   BACKGROUND
+================================= */
+
+#world {
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+
+    background:
+        linear-gradient(
+            rgba(0, 8, 32, 0.35),
+            rgba(0, 12, 45, 0.55)
+        ),
+        url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2000&q=90");
+
+    background-size: cover;
+    background-position: center;
+
+    transition: background-position 0.3s;
+}
+
+#darkness {
+    position: fixed;
+    inset: 0;
+    z-index: -4;
+
+    background:
+        radial-gradient(
+            circle at center,
+            transparent 10%,
+            rgba(0, 5, 30, 0.6) 100%
+        );
+}
+
+/* =================================
+   FALLING HEARTS
+================================= */
+
+#heartBackground {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 15;
+}
+
+.heart {
+    position: absolute;
+    top: -40px;
+    color: #55caff;
+    text-shadow: 0 0 12px #008cff;
+
+    animation: heartFall linear forwards;
+}
+
+@keyframes heartFall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* =================================
+   STARS
+================================= */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 10px #64dfff;
+
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+/* =================================
+   SCROLL PROGRESS
+================================= */
+
+#progressBar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0%;
+
+    background: linear-gradient(
+        90deg,
+        #0077ff,
+        #00e5ff,
+        white
+    );
+
+    box-shadow: 0 0 15px #00baff;
+    z-index: 50;
+}
+
+/* =================================
+   INTRO
+================================= */
+
+.intro {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 25px;
+}
+
+.intro h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(30px, 6vw, 65px);
+    letter-spacing: 4px;
+
+    color: #c4f3ff;
+
+    text-shadow:
+        0 0 15px #00aaff,
+        0 0 40px #0077ff;
+}
+
+.intro p {
+    max-width: 600px;
+    color: #d8f2ff;
+    font-size: 14px;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+.start-button {
+    margin-top: 35px;
+    padding: 15px 38px;
+
+    border: 1px solid #8beaff;
+    border-radius: 35px;
+
+    background: linear-gradient(
+        90deg,
+        #0054c8,
+        #00b8ef
+    );
+
+    color: white;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    box-shadow: 0 0 25px #008cff;
+    transition: 0.3s;
+}
+
+.start-button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 45px #00caff;
+}
+
+.scroll-hint {
+    margin-top: 35px;
+    color: #8deaff;
+    font-size: 12px;
+    animation: hint 2s infinite;
+}
+
+@keyframes hint {
+    50% { transform: translateY(10px); }
+}
+
+/* =================================
+   JOURNEY
+================================= */
+
+.journey {
+    position: relative;
+    min-height: 650vh;
+}
+
+/* =================================
+   STICKY TRAVEL VIEW
+================================= */
+
+.travel-view {
+    position: sticky;
+    top: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0, 12, 40, 0.1),
+            rgba(0, 14, 50, 0.5)
+        );
+}
+
+/* =================================
+   MAGICAL RIVER
+================================= */
+
+.river {
+    position: absolute;
+
+    width: 150%;
+    height: 36%;
+
+    bottom: -10%;
+    left: -25%;
+
+    border-radius: 50% 50% 0 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            #5deaff 0%,
+            #087fc0 10%,
+            #043c83 45%,
+            #001b50 100%
+        );
+
+    box-shadow:
+        0 -15px 35px rgba(0, 180, 255, 0.55),
+        inset 0 15px 35px rgba(120, 240, 255, 0.3);
+
+    transform: rotate(-3deg);
+}
+
+/* WATER REFLECTION */
+
+.river::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+
+    background: repeating-linear-gradient(
+        175deg,
+        transparent 0px,
+        rgba(120, 230, 255, 0.3) 3px,
+        transparent 8px,
+        transparent 25px
+    );
+
+    border-radius: inherit;
+
+    animation: waterMove 5s linear infinite;
+}
+
+@keyframes waterMove {
+    to { background-position: 0 100px; }
+}
+
+/* =================================
+   BOAT
+================================= */
+
+#boat {
+    position: fixed;
+
+    left: 50%;
+    bottom: 17%;
+
+    transform: translateX(-50%);
+
+    z-index: 12;
+
+    font-size: clamp(65px, 10vw, 105px);
+
+    filter:
+        drop-shadow(0 0 15px #00baff)
+        drop-shadow(0 0 30px #008cff);
+
+    pointer-events: none;
+
+    transition: left 0.35s ease-out;
+    animation: boatFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes boatFloat {
+    0%, 100% {
+        margin-bottom: 0;
+        rotate: -2deg;
+    }
+
+    50% {
+        margin-bottom: 12px;
+        rotate: 2deg;
+    }
+}
+
+/* =================================
+   BOAT LIGHT
+================================= */
+
+#boatLight {
+    position: fixed;
+    left: 50%;
+    bottom: 15%;
+
+    width: 170px;
+    height: 170px;
+
+    transform: translateX(-50%);
+
+    background: radial-gradient(
+        circle,
+        rgba(0, 195, 255, 0.3),
+        transparent 70%
+    );
+
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* =================================
+   JOURNEY SCENES
+================================= */
+
+.journey-scene {
+    position: absolute;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 20px;
+
+    opacity: 0;
+    transform: translateY(35px);
+
+    transition: 1s;
+}
+
+.journey-scene.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.journey-scene h2 {
+    font-family: 'Cinzel', serif;
+    color: #c3f2ff;
+    font-size: clamp(23px, 4vw, 42px);
+
+    text-shadow: 0 0 20px #008cff;
+}
+
+.journey-scene p {
+    max-width: 550px;
+    color: #d5efff;
+    font-size: 13px;
+    line-height: 2;
+    margin-top: 15px;
+}
+
+/* SCENE POSITIONS */
+
+.scene-one {
+    top: 7%;
+}
+
+.scene-two {
+    top: 23%;
+}
+
+.scene-three {
+    top: 40%;
+}
+
+.scene-four {
+    top: 57%;
+}
+
+.scene-five {
+    top: 74%;
+}
+
+.scene-six {
+    top: 89%;
+}
+
+/* =================================
+   MAGICAL EFFECTS
+================================= */
+
+.magic-symbol {
+    font-size: 65px;
+    margin: 15px;
+
+    filter: drop-shadow(0 0 20px #00caff);
+
+    animation: magicFloat 3s ease-in-out infinite;
+}
+
+@keyframes magicFloat {
+    50% {
+        transform: translateY(-18px) rotate(8deg);
+    }
+}
+
+/* =================================
+   SIDEWAYS GIFTS
+================================= */
+
+.gift-area {
+    position: absolute;
+
+    width: 100%;
+    top: 33%;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    padding: 0 8%;
+    z-index: 14;
+}
+
+.gift {
+    width: 105px;
+    height: 115px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(130, 230, 255, 0.8);
+    border-radius: 20px;
+
+    background: rgba(0, 26, 76, 0.85);
+
+    box-shadow:
+        0 0 20px #008cff,
+        inset 0 0 15px rgba(0, 180, 255, 0.2);
+
+    cursor: pointer;
+
+    transition: 0.35s;
+    animation: giftFloat 3s ease-in-out infinite;
+}
+
+.gift:nth-child(2) { animation-delay: .5s; }
+.gift:nth-child(3) { animation-delay: 1s; }
+.gift:nth-child(4) { animation-delay: 1.5s; }
+
+.gift:hover {
+    transform: scale(1.18);
+    box-shadow: 0 0 40px #00d9ff;
+}
+
+.gift span {
+    font-size: 45px;
+}
+
+.gift small {
+    font-size: 10px;
+    color: #bfeeff;
+    margin-top: 7px;
+}
+
+@keyframes giftFloat {
+    50% {
+        transform: translateY(-17px);
+    }
+}
+
+/* =================================
+   GIFT POPUP
+================================= */
+
+.gift-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -45%) scale(.8);
+
+    width: min(390px, 90%);
+
+    padding: 30px 25px;
+
+    text-align: center;
+
+    border: 1px solid #75dfff;
+    border-radius: 25px;
+
+    background: rgba(0, 14, 47, .97);
+
+    box-shadow:
+        0 0 30px #008cff,
+        0 0 70px rgba(0, 110, 255, .4);
+
+    z-index: 60;
+
+    visibility: hidden;
+    opacity: 0;
+
+    transition: .35s;
+}
+
+.gift-popup.show {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.gift-popup h2 {
+    font-family: 'Cinzel', serif;
+    color: #b8efff;
+    margin-bottom: 15px;
+}
+
+.gift-popup p {
+    color: #d7f4ff;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.close-button {
+    padding: 11px 27px;
+    margin-top: 20px;
+
+    background: #008bdb;
+    color: white;
+
+    border: 1px solid #80eaff;
+    border-radius: 25px;
+
+    cursor: pointer;
+}
+
+/* =================================
+   HEAVEN GATE
+================================= */
+
+.heaven {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0, 9, 35, .1),
+            rgba(0, 9, 35, .6)
+        );
+
+    overflow: hidden;
+}
+
+.heaven h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(27px, 5vw, 58px);
+    color: #e0f7ff;
+
+    text-shadow:
+        0 0 20px #00caff,
+        0 0 45px #0077ff;
+}
+
+.heaven p {
+    max-width: 550px;
+    padding: 15px;
+    color: #d8efff;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* GATE */
+
+.gate {
+    position: relative;
+
+    width: min(300px, 75vw);
+    height: 340px;
+
+    margin: 25px auto;
+
+    border: 7px solid #c4f5ff;
+    border-bottom: none;
+
+    border-radius: 160px 160px 0 0;
+
+    background:
+        radial-gradient(
+            ellipse,
+            #e9fdff 0%,
+            #9ceaff 20%,
+            #1878c5 45%,
+            #02123e 85%
+        );
+
+    box-shadow:
+        0 0 25px #c0f4ff,
+        0 0 65px #00aaff,
+        0 0 130px #0077ff;
+
+    overflow: hidden;
+}
+
+/* GATE DOORS */
+
+.door {
+    position: absolute;
+    top: 0;
+
+    width: 50%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #bceeff,
+            #247eb9,
+            #06285e
+        );
+
+    border: 2px solid #d4faff;
+
+    transition: transform 2s ease;
+}
+
+.door.left {
+    left: 0;
+    transform-origin: left center;
+}
+
+.door.right {
+    right: 0;
+    transform-origin: right center;
+}
+
+.gate.open .door.left {
+    transform: perspective(500px) rotateY(-110deg);
+}
+
+.gate.open .door.right {
+    transform: perspective(500px) rotateY(110deg);
+}
+
+.gate.open {
+    box-shadow:
+        0 0 45px white,
+        0 0 100px #00d9ff,
+        0 0 180px #008cff;
+}
+
+/* FINAL BUTTON */
+
+.final-button {
+    display: none;
+
+    padding: 15px 40px;
+
+    border: 1px solid white;
+    border-radius: 40px;
+
+    background: linear-gradient(
+        90deg,
+        #087bd5,
+        #a3efff
+    );
+
+    color: #001b43;
+    font-weight: 700;
+
+    box-shadow: 0 0 35px #00caff;
+
+    cursor: pointer;
+}
+
+.final-button.show {
+    display: inline-block;
+    animation: revealButton 1s ease;
+}
+
+@keyframes revealButton {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media(max-width: 650px) {
+
+    .journey {
+        min-height: 700vh;
+    }
+
+    .gift-area {
+        top: 38%;
+        padding: 0 3%;
+        gap: 8px;
+    }
+
+    .gift {
+        width: 72px;
+        height: 95px;
+        border-radius: 15px;
+    }
+
+    .gift span {
+        font-size: 32px;
+    }
+
+    .gift small {
+        font-size: 8px;
+    }
+
+    #boat {
+        bottom: 18%;
+    }
+
+    .river {
+        height: 33%;
+    }
+
+    .scene-one { top: 8%; }
+    .scene-two { top: 23%; }
+    .scene-three { top: 40%; }
+    .scene-four { top: 57%; }
+    .scene-five { top: 74%; }
+    .scene-six { top: 89%; }
+
+    .gate {
+        height: 290px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="world"></div>
+<div id="darkness"></div>
+<div id="stars"></div>
+<div id="heartBackground"></div>
+
+<div id="progressBar"></div>
+
+<!-- =================================
+     INTRO
+================================= -->
+
+<section class="intro" id="intro">
+
+    <h1>THE HEAVENLY VOYAGE</h1>
+
+    <p>
+        Beyond the enchanted forest lies a river
+        that leads to a world of beautiful surprises.
+
+        Your journey begins here...
+    </p>
+
+    <button class="start-button" onclick="startJourney()">
+        BEGIN THE JOURNEY 🚤
+    </button>
+
+    <div class="scroll-hint">
+        ↓ SCROLL TO EXPLORE ↓
+    </div>
+
+</section>
+
+
+<!-- =================================
+     JOURNEY
+================================= -->
+
+<section class="journey" id="journey">
+
+    <div class="travel-view">
+
+        <div class="river"></div>
+
+        <!-- SCENE 1 -->
+
+        <div class="journey-scene scene-one">
+            <h2>THE MAGIC BEGINS</h2>
+            <div class="magic-symbol">✨</div>
+            <p>
+                The stars have awakened.
+                The river is ready to carry you
+                towards something extraordinary.
+            </p>
+        </div>
+
+        <!-- SCENE 2 -->
+
+        <div class="journey-scene scene-two">
+            <h2>THE WHISPERING FOREST</h2>
+            <div class="magic-symbol">🌲</div>
+            <p>
+                Every glowing leaf carries a secret.
+                Every little sparkle holds a memory.
+            </p>
+        </div>
+
+        <!-- GIFTS -->
+
+        <div class="gift-area">
+
+            <button class="gift" onclick="openGift(0)">
+                <span>🎁</span>
+                <small>GIFT ONE</small>
+            </button>
+
+            <button class="gift" onclick="openGift(1)">
+                <span>💎</span>
+                <small>GIFT TWO</small>
+            </button>
+
+            <button class="gift" onclick="openGift(2)">
+                <span>🌟</span>
+                <small>GIFT THREE</small>
+            </button>
+
+            <button class="gift" onclick="openGift(3)">
+                <span>💌</span>
+                <small>GIFT FOUR</small>
+            </button>
+
+        </div>
+
+        <!-- SCENE 3 -->
+
+        <div class="journey-scene scene-three">
+            <h2>THE CRYSTAL WATERFALL</h2>
+            <div class="magic-symbol">💧</div>
+            <p>
+                The magical water sparkles like thousands
+                of diamonds under the moonlight.
+            </p>
+        </div>
+
+        <!-- SCENE 4 -->
+
+        <div class="journey-scene scene-four">
+            <h2>THE FLOATING ISLANDS</h2>
+            <div class="magic-symbol">🏝️</div>
+            <p>
+                Above the clouds, another world waits.
+                Keep sailing. Your destination is near.
+            </p>
+        </div>
+
+        <!-- SCENE 5 -->
+
+        <div class="journey-scene scene-five">
+            <h2>THE SEA OF STARS</h2>
+            <div class="magic-symbol">🌌</div>
+            <p>
+                Every star shines for a reason.
+                And today, the universe celebrates you.
+            </p>
+        </div>
+
+        <!-- SCENE 6 -->
+
+        <div class="journey-scene scene-six">
+            <h2>THE LAST DESTINATION</h2>
+            <div class="magic-symbol">🕊️</div>
+            <p>
+                The journey is almost complete.
+                Look ahead... the gates are waiting.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BOAT -->
+
+<div id="boat">🚣</div>
+<div id="boatLight"></div>
+
+
+<!-- =================================
+     HEAVEN GATE
+================================= -->
+
+<section class="heaven" id="heaven">
+
+    <h2>THE HEAVENLY GATES</h2>
+
+    <p>
+        You have crossed the magical river,
+        discovered hidden treasures
+        and travelled through a world of dreams.
+
+        Now, one final destination awaits.
+    </p>
+
+    <div class="gate" id="gate">
+
+        <div class="door left"></div>
+        <div class="door right"></div>
+
+    </div>
+
+    <button class="start-button" id="openGateButton"
+        onclick="openHeavenGate()">
+        OPEN THE HEAVEN GATE ✨
+    </button>
+
+    <button class="final-button" id="finalButton"
+        onclick="goToFinal()">
+        ENTER THE FINAL SURPRISE 💙
+    </button>
+
+</section>
+
+
+<!-- =================================
+     GIFT POPUP
+================================= -->
+
+<div class="gift-popup" id="giftPopup">
+
+    <h2 id="giftTitle">A Special Gift</h2>
+
+    <p id="giftMessage"></p>
+
+    <button class="close-button" onclick="closeGift()">
+        CONTINUE THE VOYAGE ✨
+    </button>
+
+</div>
+
+
+<script>
+
+/* =================================
+   USER NAME
+================================= */
+
+const birthdayName =
+    sessionStorage.getItem("birthdayUserName") || "Birthday Star";
+
+
+/* =================================
+   START JOURNEY
+================================= */
+
+function startJourney() {
+
+    document.getElementById("journey")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+
+
+/* =================================
+   SCROLL CONTROL
+================================= */
+
+const journey = document.getElementById("journey");
+const boat = document.getElementById("boat");
+const boatLight = document.getElementById("boatLight");
+
+let scrollProgress = 0;
+
+function updateJourney() {
+
+    const rect = journey.getBoundingClientRect();
+
+    const total = journey.offsetHeight - window.innerHeight;
+
+    scrollProgress = Math.max(
+        0,
+        Math.min(1, -rect.top / total)
+    );
+
+    /* BOAT MOVEMENT */
+
+    const boatPosition =
+        15 + scrollProgress * 70;
+
+    boat.style.left = boatPosition + "%";
+
+    boatLight.style.left = boatPosition + "%";
+
+    /* BOAT ROTATION */
+
+    boat.style.rotate =
+        (Math.sin(scrollProgress * 30) * 5) + "deg";
+
+    /* PROGRESS BAR */
+
+    const pageHeight =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    const totalProgress =
+        window.scrollY / pageHeight * 100;
+
+    document.getElementById("progressBar")
+        .style.width = totalProgress + "%";
+
+    /* SCENE REVEALS */
+
+    document.querySelectorAll(".journey-scene")
+        .forEach(scene => {
+
+            const sceneRect = scene.getBoundingClientRect();
+
+            if (
+                sceneRect.top < window.innerHeight * 0.85 &&
+                sceneRect.bottom > 0
+            ) {
+                scene.classList.add("visible");
+            }
+
+        });
+
+}
+
+window.addEventListener("scroll", updateJourney);
+
+window.addEventListener("resize", updateJourney);
+
+updateJourney();
+
+
+/* =================================
+   FALLING HEARTS
+================================= */
+
+const heartBackground =
+    document.getElementById("heartBackground");
+
+function createHeart() {
+
+    const heart = document.createElement("span");
+
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (12 + Math.random() * 20) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 7) + "s";
+
+    heartBackground.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 13000);
+
+}
+
+setInterval(createHeart, 350);
+
+
+/* =================================
+   STARS
+================================= */
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 120; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    stars.appendChild(star);
+
+}
+
+
+/* =================================
+   GIFT CONTENT
+================================= */
+
+const gifts = [
+
+    {
+        title: "THE GIFT OF HAPPINESS 💙",
+        message:
+        `Dear ${birthdayName}, may every day bring you happiness, beautiful memories and countless reasons to smile.`
+    },
+
+    {
+        title: "THE GIFT OF DREAMS 💎",
+        message:
+        "May your biggest dreams become your brightest achievements. Keep believing in the wonderful future waiting for you."
+    },
+
+    {
+        title: "THE GIFT OF MAGIC 🌟",
+        message:
+        "May your life always have little surprises, beautiful adventures and moments that feel like magic."
+    },
+
+    {
+        title: "A SPECIAL LETTER 💌",
+        message:
+        `This little voyage was created for you, ${birthdayName}. Every gift carries a wish, and every moment is a reminder that you deserve beautiful things.`
+    }
+
+];
+
+
+/* =================================
+   OPEN GIFTS
+================================= */
+
+function openGift(index) {
+
+    document.getElementById("giftTitle").innerText =
+        gifts[index].title;
+
+    document.getElementById("giftMessage").innerText =
+        gifts[index].message;
+
+    document.getElementById("giftPopup")
+        .classList.add("show");
+
+}
+
+
+/* =================================
+   CLOSE GIFT
+================================= */
+
+function closeGift() {
+
+    document.getElementById("giftPopup")
+        .classList.remove("show");
+
+}
+
+
+/* =================================
+   HEAVEN GATE
+================================= */
+
+function openHeavenGate() {
+
+    const gate = document.getElementById("gate");
+
+    gate.classList.add("open");
+
+    document.getElementById("openGateButton")
+        .style.display = "none";
+
+    /* MAGICAL GATE OPENING */
+
+    document.getElementById("world")
+        .style.filter = "brightness(1.6)";
+
+    setTimeout(() => {
+
+        document.getElementById("finalButton")
+            .classList.add("show");
+
+    }, 2200);
+
+}
+
+
+/* =================================
+   FINAL SURPRISE
+================================= */
+
+function goToFinal() {
+
+    document.body.style.transition = "opacity 1.5s";
+
+    document.body.style.opacity = "0";
+
+    setTimeout(() => {
+
+        window.location.href = "ultimate_surprise.html";
+
+    }, 1500);
+
+}
+
+
+/* =================================
+   MOUSE PARALLAX
+================================= */
+
+document.addEventListener("mousemove", function(event) {
+
+    if (window.innerWidth < 700) return;
+
+    const x =
+        (event.clientX / window.innerWidth - 0.5) * 12;
+
+    const y =
+        (event.clientY / window.innerHeight - 0.5) * 12;
+
+    document.getElementById("world").style
+        .backgroundPosition =
+        `calc(50% + ${x}px) calc(50% + ${y}px)`;
+
+});
+
+</script>
+
+</body>
+</html>
