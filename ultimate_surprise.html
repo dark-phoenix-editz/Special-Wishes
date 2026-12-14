@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -267,18 +268,16 @@ canvas {
     letter-spacing: 2px;
 }
 
-@media(max-width:600px) {
-    .crystals { gap: 12px; }
-    .crystal { width: 65px; font-size: 43px; }
-    .letterBox { padding: 28px 18px; }
-}
-/* MAGICAL CURSOR */
+/* ==================================
+   MAGICAL CURSOR
+================================== */
+
 #magicCursor {
     position: fixed;
     left: 0;
     top: 0;
-    width: 22px;
-    height: 22px;
+    width: 23px;
+    height: 23px;
     border: 2px solid #66d9ff;
     border-radius: 50%;
     pointer-events: none;
@@ -286,6 +285,20 @@ canvas {
     transform: translate(-50%, -50%);
     box-shadow: 0 0 12px #00aaff, 0 0 25px #008cff;
     display: none;
+    will-change: left, top;
+}
+
+#magicCursor::after {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 12px #00c8ff;
 }
 
 .cursorSpark {
@@ -296,7 +309,7 @@ canvas {
     border-radius: 50%;
     pointer-events: none;
     z-index: 99998;
-    box-shadow: 0 0 12px #00aaff;
+    box-shadow: 0 0 12px #00aaff, 0 0 20px #008cff;
     animation: sparkleFade .7s forwards;
 }
 
@@ -312,14 +325,33 @@ canvas {
         cursor: none;
     }
 
+    button, .crystal {
+        cursor: none;
+    }
+
     #magicCursor {
         display: block;
     }
 }
 
 @media (hover: none), (pointer: coarse) {
-    #magicCursor {
+    #magicCursor, .cursorSpark {
         display: none;
+    }
+}
+
+@media(max-width:600px) {
+    .crystals {
+        gap: 12px;
+    }
+
+    .crystal {
+        width: 65px;
+        font-size: 43px;
+    }
+
+    .letterBox {
+        padding: 28px 18px;
     }
 }
 </style>
@@ -327,7 +359,9 @@ canvas {
 
 <body>
 
-<div id="magicCursor"></div>    
+<!-- CUSTOM CURSOR -->
+<div id="magicCursor"></div>
+
 <div id="world"></div>
 <div id="overlay"></div>
 <div id="scrollSpace"></div>
@@ -344,21 +378,31 @@ canvas {
 <div id="challenge">
     <h2>The Three Celestial Crystals</h2>
     <p>Awaken all three crystals to reveal the kingdom's final secret.</p>
+
     <div class="crystals">
         <div class="crystal" data-id="0">💎</div>
         <div class="crystal" data-id="1">🔮</div>
         <div class="crystal" data-id="2">✨</div>
     </div>
-    <button id="unlockBtn" style="display:none">AWAKEN THE HEAVENS ✦</button>
+
+    <button id="unlockBtn" style="display:none">
+        AWAKEN THE HEAVENS ✦
+    </button>
 </div>
 
 <div id="letter">
     <div class="letterBox">
-        <div style="font-size:35px;margin-bottom:12px">🌌 ✨ 💙 ✨ 🌌</div>
+        <div style="font-size:35px;margin-bottom:12px">
+            🌌 ✨ 💙 ✨ 🌌
+        </div>
+
         <h2>To My Birthday Star</h2>
         <div id="wishText"></div>
         <div id="signature">HAPPY BIRTHDAY! 💙</div>
-        <button id="replayBtn">EXPERIENCE THE MAGIC AGAIN</button>
+
+        <button id="replayBtn">
+            EXPERIENCE THE MAGIC AGAIN
+        </button>
     </div>
 </div>
 
@@ -372,6 +416,10 @@ canvas {
 
 <script type="module">
 import * as THREE from 'three';
+
+/* ==================================
+   BIRTHDAY NAME
+================================== */
 
 const birthdayName =
     sessionStorage.getItem('birthdayUserName') || 'Birthday Star';
@@ -400,9 +448,13 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.35;
+
 world.appendChild(renderer.domElement);
 
-// LIGHTING
+/* ==================================
+   LIGHTING
+================================== */
+
 scene.add(new THREE.AmbientLight(0x8abfff, 1.1));
 
 const moonLight = new THREE.PointLight(0x42aaff, 180, 250);
@@ -413,11 +465,13 @@ const palaceLight = new THREE.PointLight(0x9b6dff, 100, 150);
 palaceLight.position.set(0, 15, -100);
 scene.add(palaceLight);
 
-// GROUPS
 const universe = new THREE.Group();
 scene.add(universe);
 
-// MATERIALS
+/* ==================================
+   MATERIALS
+================================== */
+
 const blueCrystal = new THREE.MeshStandardMaterial({
     color: 0x38baff,
     emissive: 0x0077ff,
@@ -440,19 +494,23 @@ const darkStone = new THREE.MeshStandardMaterial({
     roughness: 0.7
 });
 
-// STARS
+/* ==================================
+   STARS
+================================== */
+
 function createStars(count, spread, size, color) {
     const positions = [];
 
     for (let i = 0; i < count; i++) {
         positions.push(
-            (Math.random() - .5) * spread,
-            Math.random() * spread * .8 - 10,
+            (Math.random() - 0.5) * spread,
+            Math.random() * spread * 0.8 - 10,
             -Math.random() * spread
         );
     }
 
     const geometry = new THREE.BufferGeometry();
+
     geometry.setAttribute(
         'position',
         new THREE.Float32BufferAttribute(positions, 3)
@@ -462,34 +520,40 @@ function createStars(count, spread, size, color) {
         color,
         size,
         transparent: true,
-        opacity: .9,
+        opacity: 0.9,
         blending: THREE.AdditiveBlending,
         depthWrite: false
     });
 
     const stars = new THREE.Points(geometry, material);
     universe.add(stars);
+
     return stars;
 }
 
-const starsA = createStars(7000, 500, .65, 0x8bdcff);
+const starsA = createStars(7000, 500, 0.65, 0x8bdcff);
 const starsB = createStars(3500, 400, 1.2, 0x9d8cff);
 
-// MAGICAL PARTICLES
+/* ==================================
+   MAGICAL PARTICLES
+================================== */
+
 function createParticles(count, color, spread, size) {
     const positions = [];
     const speeds = [];
 
     for (let i = 0; i < count; i++) {
         positions.push(
-            (Math.random() - .5) * spread,
+            (Math.random() - 0.5) * spread,
             Math.random() * 50 - 15,
             -Math.random() * spread
         );
-        speeds.push(Math.random() * .025 + .005);
+
+        speeds.push(Math.random() * 0.025 + 0.005);
     }
 
     const geometry = new THREE.BufferGeometry();
+
     geometry.setAttribute(
         'position',
         new THREE.Float32BufferAttribute(positions, 3)
@@ -499,7 +563,7 @@ function createParticles(count, color, spread, size) {
         color,
         size,
         transparent: true,
-        opacity: .8,
+        opacity: 0.8,
         blending: THREE.AdditiveBlending,
         depthWrite: false
     });
@@ -510,27 +574,30 @@ function createParticles(count, color, spread, size) {
     return { points, speeds };
 }
 
-const magicBlue = createParticles(4500, 0x27baff, 180, .8);
-const magicPurple = createParticles(2500, 0xb68aff, 160, .65);
-const magicGold = createParticles(1200, 0xffd98a, 140, .7);
+const magicBlue = createParticles(4500, 0x27baff, 180, 0.8);
+const magicPurple = createParticles(2500, 0xb68aff, 160, 0.65);
+const magicGold = createParticles(1200, 0xffd98a, 140, 0.7);
 
-// SHOOTING STARS
+/* ==================================
+   SHOOTING STARS
+================================== */
+
 const shootingStars = [];
 
 for (let i = 0; i < 18; i++) {
     const group = new THREE.Group();
 
     const head = new THREE.Mesh(
-        new THREE.SphereGeometry(.12, 8, 8),
+        new THREE.SphereGeometry(0.12, 8, 8),
         new THREE.MeshBasicMaterial({ color: 0xffffff })
     );
 
     const tail = new THREE.Mesh(
-        new THREE.CylinderGeometry(.015, .07, 2.8, 6),
+        new THREE.CylinderGeometry(0.015, 0.07, 2.8, 6),
         new THREE.MeshBasicMaterial({
             color: 0x55caff,
             transparent: true,
-            opacity: .65
+            opacity: 0.65
         })
     );
 
@@ -538,8 +605,9 @@ for (let i = 0; i < 18; i++) {
     tail.position.z = 1.2;
 
     group.add(head, tail);
+
     group.position.set(
-        (Math.random() - .5) * 100,
+        (Math.random() - 0.5) * 100,
         Math.random() * 35,
         -Math.random() * 150
     );
@@ -548,7 +616,10 @@ for (let i = 0; i < 18; i++) {
     shootingStars.push(group);
 }
 
-// MOON
+/* ==================================
+   MOON
+================================== */
+
 const moon = new THREE.Mesh(
     new THREE.SphereGeometry(5, 64, 64),
     new THREE.MeshBasicMaterial({ color: 0xd5f2ff })
@@ -561,13 +632,16 @@ const moonGlow = new THREE.PointLight(0x72caff, 240, 180);
 moonGlow.position.copy(moon.position);
 universe.add(moonGlow);
 
-// FLOATING CRYSTALS
+/* ==================================
+   FLOATING CRYSTALS
+================================== */
+
 const floatingCrystals = [];
 
 for (let i = 0; i < 85; i++) {
     const crystal = new THREE.Mesh(
         new THREE.OctahedronGeometry(
-            Math.random() * .4 + .2,
+            Math.random() * 0.4 + 0.2,
             0
         ),
         new THREE.MeshStandardMaterial({
@@ -578,7 +652,7 @@ for (let i = 0; i < 85; i++) {
     );
 
     crystal.position.set(
-        (Math.random() - .5) * 65,
+        (Math.random() - 0.5) * 65,
         Math.random() * 30 - 5,
         -Math.random() * 150
     );
@@ -587,28 +661,35 @@ for (let i = 0; i < 85; i++) {
     floatingCrystals.push(crystal);
 }
 
-// MAGICAL WATER RIVER
+/* ==================================
+   MAGICAL WATER
+================================== */
+
 const waterGeometry = new THREE.PlaneGeometry(45, 260, 100, 250);
 
 const waterMaterial = new THREE.MeshStandardMaterial({
     color: 0x073c82,
     emissive: 0x002e77,
-    emissiveIntensity: .8,
-    metalness: .85,
-    roughness: .17,
+    emissiveIntensity: 0.8,
+    metalness: 0.85,
+    roughness: 0.17,
     transparent: true,
-    opacity: .93
+    opacity: 0.93
 });
 
 const water = new THREE.Mesh(waterGeometry, waterMaterial);
+
 water.rotation.x = -Math.PI / 2;
 water.position.set(0, -1.5, -100);
+
 universe.add(water);
 
-// WATER SPARKLES
-const waterSparkles = createParticles(2200, 0x9beaff, 100, .45);
+const waterSparkles = createParticles(2200, 0x9beaff, 100, 0.45);
 
-// RIVER EDGE ISLANDS
+/* ==================================
+   FLOATING ISLANDS
+================================== */
+
 function createIsland(x, z, scale = 1) {
     const island = new THREE.Group();
 
@@ -629,7 +710,7 @@ function createIsland(x, z, scale = 1) {
         new THREE.CylinderGeometry(
             5.1 * scale,
             5.1 * scale,
-            .7 * scale,
+            0.7 * scale,
             10
         ),
         new THREE.MeshStandardMaterial({
@@ -638,12 +719,12 @@ function createIsland(x, z, scale = 1) {
         })
     );
 
-    top.position.y = .1;
+    top.position.y = 0.1;
     island.add(top);
 
     for (let i = 0; i < 7; i++) {
         const tree = new THREE.Mesh(
-            new THREE.ConeGeometry(.55 * scale, 3 * scale, 7),
+            new THREE.ConeGeometry(0.55 * scale, 3 * scale, 7),
             new THREE.MeshStandardMaterial({
                 color: 0x123d63,
                 emissive: 0x052c4a
@@ -651,9 +732,9 @@ function createIsland(x, z, scale = 1) {
         );
 
         tree.position.set(
-            (Math.random() - .5) * 7 * scale,
+            (Math.random() - 0.5) * 7 * scale,
             2 * scale,
-            (Math.random() - .5) * 7 * scale
+            (Math.random() - 0.5) * 7 * scale
         );
 
         island.add(tree);
@@ -661,6 +742,7 @@ function createIsland(x, z, scale = 1) {
 
     island.position.set(x, 0, z);
     universe.add(island);
+
     return island;
 }
 
@@ -668,12 +750,16 @@ for (let i = 0; i < 22; i++) {
     createIsland(
         (i % 2 ? 1 : -1) * (16 + Math.random() * 9),
         -i * 10 - 15,
-        .7 + Math.random() * .65
+        0.7 + Math.random() * 0.65
     );
 }
 
-// CELESTIAL PALACE
+/* ==================================
+   CELESTIAL PALACE
+================================== */
+
 const palace = new THREE.Group();
+
 palace.position.set(0, 0, -125);
 universe.add(palace);
 
@@ -681,14 +767,16 @@ const palaceBase = new THREE.Mesh(
     new THREE.CylinderGeometry(16, 19, 5, 12),
     new THREE.MeshStandardMaterial({
         color: 0x253e83,
-        metalness: .6,
-        roughness: .3
+        metalness: 0.6,
+        roughness: 0.3
     })
 );
+
 palaceBase.position.y = -1;
 palace.add(palaceBase);
 
-// PALACE TOWERS
+/* PALACE TOWERS */
+
 for (let i = 0; i < 9; i++) {
     const angle = i / 9 * Math.PI * 2;
     const radius = 10;
@@ -699,6 +787,7 @@ for (let i = 0; i < 9; i++) {
         new THREE.CylinderGeometry(1.2, 1.7, 12, 8),
         goldMaterial
     );
+
     body.position.y = 6;
     tower.add(body);
 
@@ -706,6 +795,7 @@ for (let i = 0; i < 9; i++) {
         new THREE.ConeGeometry(2, 4, 8),
         blueCrystal
     );
+
     roof.position.y = 14;
     tower.add(roof);
 
@@ -718,20 +808,26 @@ for (let i = 0; i < 9; i++) {
     palace.add(tower);
 }
 
-// PALACE CENTRAL STRUCTURE
+/* PALACE CENTRAL STRUCTURE */
+
 const palaceBody = new THREE.Mesh(
     new THREE.BoxGeometry(13, 13, 5),
     new THREE.MeshStandardMaterial({
         color: 0x183e7a,
-        metalness: .7,
-        roughness: .25
+        metalness: 0.7,
+        roughness: 0.25
     })
 );
+
 palaceBody.position.set(0, 6, -1);
 palace.add(palaceBody);
 
-// HEAVEN GATE
+/* ==================================
+   HEAVEN GATE
+================================== */
+
 const gate = new THREE.Group();
+
 gate.position.set(0, 5, -3.7);
 palace.add(gate);
 
@@ -739,48 +835,54 @@ const doorMaterial = new THREE.MeshStandardMaterial({
     color: 0x164b9c,
     emissive: 0x0755c5,
     emissiveIntensity: 1.5,
-    metalness: .8,
-    roughness: .2
+    metalness: 0.8,
+    roughness: 0.2
 });
 
 const leftDoor = new THREE.Mesh(
-    new BoxGeometry(3.2, 9, .7),
+    new THREE.BoxGeometry(3.2, 9, 0.7),
     doorMaterial
 );
 
 const rightDoor = new THREE.Mesh(
-    new BoxGeometry(3.2, 9, .7),
+    new THREE.BoxGeometry(3.2, 9, 0.7),
     doorMaterial
 );
 
 leftDoor.position.x = -1.6;
 rightDoor.position.x = 1.6;
+
 gate.add(leftDoor, rightDoor);
 
-// GATE FRAME
+/* GATE FRAME */
+
 const frame = new THREE.Mesh(
-    new THREE.TorusGeometry(4.2, .25, 12, 64, Math.PI),
+    new THREE.TorusGeometry(4.2, 0.25, 12, 64, Math.PI),
     goldMaterial
 );
+
 frame.position.y = 4.5;
 frame.rotation.z = Math.PI;
+
 gate.add(frame);
 
-// GATE GLOW
 const gateGlow = new THREE.PointLight(0x42baff, 0, 40);
 gateGlow.position.set(0, 6, -2);
+
 palace.add(gateGlow);
 
-// FLOATING RUNES
+/* FLOATING RUNES */
+
 const runes = [];
 
 for (let i = 0; i < 30; i++) {
     const rune = new THREE.Mesh(
-        new THREE.TorusGeometry(.3 + Math.random() * .4, .04, 8, 20),
+        new THREE.TorusGeometry(0.3 + Math.random() * 0.4, 0.04, 8, 20),
         blueCrystal
     );
 
     const angle = i / 30 * Math.PI * 2;
+
     rune.position.set(
         Math.cos(angle) * (8 + Math.random() * 5),
         3 + Math.random() * 15,
@@ -791,14 +893,17 @@ for (let i = 0; i < 30; i++) {
     runes.push(rune);
 }
 
-// BOAT
+/* ==================================
+   WOODEN BOAT
+================================== */
+
 const boat = new THREE.Group();
 universe.add(boat);
 
 const woodMaterial = new THREE.MeshStandardMaterial({
     color: 0x70421e,
-    roughness: .55,
-    metalness: .15
+    roughness: 0.55,
+    metalness: 0.15
 });
 
 const hull = new THREE.Mesh(
@@ -808,71 +913,87 @@ const hull = new THREE.Mesh(
 
 hull.rotation.z = Math.PI / 2;
 hull.rotation.x = Math.PI / 2;
-hull.scale.set(1, .45, 1);
-hull.position.y = -.3;
+hull.scale.set(1, 0.45, 1);
+hull.position.y = -0.3;
+
 boat.add(hull);
 
 const boatDeck = new THREE.Mesh(
-    new THREE.BoxGeometry(3.2, .35, 6),
+    new THREE.BoxGeometry(3.2, 0.35, 6),
     woodMaterial
 );
-boatDeck.position.y = .15;
+
+boatDeck.position.y = 0.15;
 boat.add(boatDeck);
 
-// BOAT GOLD TRIM
 const trim = new THREE.Mesh(
-    new THREE.TorusGeometry(1.3, .09, 8, 32),
+    new THREE.TorusGeometry(1.3, 0.09, 8, 32),
     goldMaterial
 );
+
 trim.rotation.x = Math.PI / 2;
-trim.position.y = .1;
+trim.position.y = 0.1;
+
 boat.add(trim);
 
-// 3D CHARACTER
+/* ==================================
+   3D CHARACTER
+================================== */
+
 const character = new THREE.Group();
 boat.add(character);
 
 const body = new THREE.Mesh(
-    new THREE.CapsuleGeometry(.55, 1.1, 5, 12),
+    new THREE.CapsuleGeometry(0.55, 1.1, 5, 12),
     new THREE.MeshStandardMaterial({
         color: 0x101a38,
-        roughness: .8
+        roughness: 0.8
     })
 );
+
 body.position.y = 1.3;
 character.add(body);
 
 const head = new THREE.Mesh(
-    new THREE.SphereGeometry(.52, 24, 24),
+    new THREE.SphereGeometry(0.52, 24, 24),
     new THREE.MeshStandardMaterial({
         color: 0xd4a77d,
-        roughness: .8
+        roughness: 0.8
     })
 );
+
 head.position.y = 2.2;
 character.add(head);
 
 const hair = new THREE.Mesh(
-    new THREE.SphereGeometry(.54, 20, 12, 0, Math.PI * 2, 0, Math.PI * .5),
+    new THREE.SphereGeometry(
+        0.54, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.5
+    ),
     new THREE.MeshStandardMaterial({
         color: 0x11111b,
-        roughness: .8
+        roughness: 0.8
     })
 );
+
 hair.position.y = 2.45;
 character.add(hair);
 
-// CAMERA FOLLOW TARGET
+/* ==================================
+   JOURNEY SETTINGS
+================================== */
+
 const lookTarget = new THREE.Vector3(0, 3, -12);
 
-// SCROLL PROGRESS
 let progress = 0;
 let started = false;
 let unlocked = false;
 let animationTime = 0;
 
+/* START BUTTON */
+
 document.getElementById('startBtn').addEventListener('click', () => {
     started = true;
+
     document.getElementById('intro').style.opacity = '0';
     document.getElementById('hint').style.opacity = '1';
 
@@ -881,16 +1002,24 @@ document.getElementById('startBtn').addEventListener('click', () => {
     }, 1100);
 });
 
+/* SCROLL */
+
 window.addEventListener('scroll', () => {
     if (!started) return;
 
     const maxScroll =
         document.documentElement.scrollHeight - window.innerHeight;
 
-    progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    progress = Math.min(
+        1,
+        Math.max(0, window.scrollY / maxScroll)
+    );
 });
 
-// CRYSTAL CHALLENGE
+/* ==================================
+   CRYSTAL CHALLENGE
+================================== */
+
 const crystals = document.querySelectorAll('.crystal');
 const collected = new Set();
 
@@ -910,9 +1039,12 @@ crystals.forEach(crystal => {
     });
 });
 
-// FINAL GATE OPENING
+/* ==================================
+   FINAL GATE OPENING
+================================== */
+
 document.getElementById('unlockBtn').addEventListener('click', () => {
-    if (collected.size !== 3) return;
+    if (collected.size !== 3 || unlocked) return;
 
     unlocked = true;
 
@@ -921,11 +1053,10 @@ document.getElementById('unlockBtn').addEventListener('click', () => {
     gateGlow.intensity = 200;
     gateGlow.color.set(0x9cecff);
 
-    // Open both doors
     let opening = 0;
 
     const doorAnimation = setInterval(() => {
-        opening += .035;
+        opening += 0.035;
 
         leftDoor.rotation.y = opening;
         rightDoor.rotation.y = -opening;
@@ -939,7 +1070,10 @@ document.getElementById('unlockBtn').addEventListener('click', () => {
     burstMagic();
 });
 
-// GRAND PARTICLE EXPLOSION
+/* ==================================
+   GRAND PARTICLE EXPLOSION
+================================== */
+
 function burstMagic() {
     const positions = [];
 
@@ -948,6 +1082,7 @@ function burstMagic() {
     }
 
     const geometry = new THREE.BufferGeometry();
+
     geometry.setAttribute(
         'position',
         new THREE.Float32BufferAttribute(positions, 3)
@@ -967,9 +1102,9 @@ function burstMagic() {
 
     for (let i = 0; i < 1800; i++) {
         velocities.push(
-            (Math.random() - .5) * 1.4,
-            (Math.random() - .5) * 1.4,
-            (Math.random() - .5) * 1.4
+            (Math.random() - 0.5) * 1.4,
+            (Math.random() - 0.5) * 1.4,
+            (Math.random() - 0.5) * 1.4
         );
     }
 
@@ -985,7 +1120,8 @@ function burstMagic() {
         }
 
         geometry.attributes.position.needsUpdate = true;
-        material.opacity -= .012;
+        material.opacity -= 0.012;
+
         life++;
 
         if (life > 75) {
@@ -997,9 +1133,13 @@ function burstMagic() {
     }, 25);
 }
 
-// WISH LETTER
+/* ==================================
+   BIRTHDAY LETTER
+================================== */
+
 function showLetter() {
     const letter = document.getElementById('letter');
+
     letter.style.display = 'flex';
 
     setTimeout(() => {
@@ -1045,8 +1185,7 @@ Chellameyy 🧸
 Uyireyy ❤️‍🩹  
 Yen Motha Vazhkaiyeee!!! 🫀♾️
 
-Enjoy your special day with your family. I will Meet you soon!! 🥹❤️🫂
-💙`;
+Enjoy your special day with your family. I will Meet you soon!! 🥹❤️🫂💙`;
 
 function typeWish() {
     const output = document.getElementById('wishText');
@@ -1069,20 +1208,28 @@ function typeWish() {
     }, 32);
 }
 
-// CONFETTI
+/* ==================================
+   CONFETTI
+================================== */
+
 function confettiBurst() {
-    const colors = [0x42caff, 0xb18aff, 0xffdf8a, 0xffffff];
+    const colors = [
+        0x42caff,
+        0xb18aff,
+        0xffdf8a,
+        0xffffff
+    ];
 
     for (let i = 0; i < 130; i++) {
         const particle = new THREE.Mesh(
-            new THREE.SphereGeometry(.09, 6, 6),
+            new THREE.SphereGeometry(0.09, 6, 6),
             new THREE.MeshBasicMaterial({
                 color: colors[Math.floor(Math.random() * colors.length)]
             })
         );
 
         particle.position.set(
-            (Math.random() - .5) * 10,
+            (Math.random() - 0.5) * 10,
             8 + Math.random() * 8,
             -5
         );
@@ -1090,17 +1237,18 @@ function confettiBurst() {
         universe.add(particle);
 
         const velocity = new THREE.Vector3(
-            (Math.random() - .5) * .15,
-            -Math.random() * .12,
-            (Math.random() - .5) * .15
+            (Math.random() - 0.5) * 0.15,
+            -Math.random() * 0.12,
+            (Math.random() - 0.5) * 0.15
         );
 
         let life = 0;
 
         const fall = setInterval(() => {
             particle.position.add(velocity);
-            particle.rotation.x += .08;
-            particle.rotation.y += .1;
+            particle.rotation.x += 0.08;
+            particle.rotation.y += 0.1;
+
             life++;
 
             if (life > 140) {
@@ -1111,31 +1259,127 @@ function confettiBurst() {
     }
 }
 
-// REPLAY
+/* REPLAY */
+
 document.getElementById('replayBtn').addEventListener('click', () => {
     location.reload();
 });
 
-// ANIMATION LOOP
+/* ==================================
+   MAGICAL CURSOR ANIMATION
+================================== */
+
+const magicCursor = document.getElementById('magicCursor');
+
+let mouseX = window.innerWidth / 2;
+let mouseY = window.innerHeight / 2;
+
+let currentX = mouseX;
+let currentY = mouseY;
+
+let cursorActive = false;
+
+window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursorActive = true;
+
+    // Create sparkling trail
+    if (Math.random() > 0.65) {
+        const sparkle = document.createElement('div');
+
+        sparkle.className = 'cursorSpark';
+
+        sparkle.style.left =
+            mouseX + (Math.random() * 12 - 6) + 'px';
+
+        sparkle.style.top =
+            mouseY + (Math.random() * 12 - 6) + 'px';
+
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => sparkle.remove(), 700);
+    }
+});
+
+function updateMagicCursor() {
+    if (cursorActive) {
+        currentX += (mouseX - currentX) * 0.35;
+        currentY += (mouseY - currentY) * 0.35;
+
+        magicCursor.style.left = currentX + 'px';
+        magicCursor.style.top = currentY + 'px';
+    }
+
+    requestAnimationFrame(updateMagicCursor);
+}
+
+updateMagicCursor();
+
+/* CLICK SPARKLE EXPLOSION */
+
+window.addEventListener('click', (e) => {
+    for (let i = 0; i < 15; i++) {
+        const sparkle = document.createElement('div');
+
+        sparkle.className = 'cursorSpark';
+        sparkle.style.left = e.clientX + 'px';
+        sparkle.style.top = e.clientY + 'px';
+
+        document.body.appendChild(sparkle);
+
+        const x = (Math.random() - 0.5) * 100;
+        const y = (Math.random() - 0.5) * 100;
+
+        sparkle.animate([
+            {
+                transform: 'translate(0,0) scale(1)',
+                opacity: 1
+            },
+            {
+                transform: `translate(${x}px,${y}px) scale(0)`,
+                opacity: 0
+            }
+        ], {
+            duration: 700,
+            easing: 'ease-out'
+        });
+
+        setTimeout(() => sparkle.remove(), 750);
+    }
+});
+
+/* ==================================
+   MAIN 3D ANIMATION
+================================== */
+
 function animate() {
     requestAnimationFrame(animate);
 
-    animationTime += .01;
+    animationTime += 0.01;
 
-    // FLOATING CRYSTALS
+    // Floating crystals
     floatingCrystals.forEach((crystal, i) => {
-        crystal.rotation.x += .006;
-        crystal.rotation.y += .012;
-        crystal.position.y += Math.sin(animationTime + i) * .003;
+        crystal.rotation.x += 0.006;
+        crystal.rotation.y += 0.012;
+
+        crystal.position.y +=
+            Math.sin(animationTime + i) * 0.003;
     });
 
-    // STARS
-    starsA.rotation.y += .00012;
-    starsB.rotation.y -= .00008;
+    // Rotating stars
+    starsA.rotation.y += 0.00012;
+    starsB.rotation.y -= 0.00008;
 
-    // PARTICLES
-    [magicBlue, magicPurple, magicGold, waterSparkles].forEach(system => {
-        const positions = system.points.geometry.attributes.position.array;
+    // Magical particles
+    [
+        magicBlue,
+        magicPurple,
+        magicGold,
+        waterSparkles
+    ].forEach(system => {
+        const positions =
+            system.points.geometry.attributes.position.array;
 
         for (let i = 0; i < positions.length; i += 3) {
             positions[i + 1] += system.speeds[i / 3];
@@ -1148,10 +1392,10 @@ function animate() {
         system.points.geometry.attributes.position.needsUpdate = true;
     });
 
-    // SHOOTING STARS
-    shootingStars.forEach((star, i) => {
-        star.position.x += .13;
-        star.position.y -= .055;
+    // Shooting stars
+    shootingStars.forEach(star => {
+        star.position.x += 0.13;
+        star.position.y -= 0.055;
 
         if (star.position.x > 65) {
             star.position.x = -65;
@@ -1159,35 +1403,42 @@ function animate() {
         }
     });
 
-    // RUNE ROTATION
+    // Floating palace runes
     runes.forEach((rune, i) => {
-        rune.rotation.x += .01;
-        rune.rotation.y += .015;
-        rune.position.y += Math.sin(animationTime + i) * .005;
+        rune.rotation.x += 0.01;
+        rune.rotation.y += 0.015;
+
+        rune.position.y +=
+            Math.sin(animationTime + i) * 0.005;
     });
 
-    // BOAT JOURNEY
+    // Boat journey
     const journey = started ? progress : 0;
 
     boat.position.set(
-        Math.sin(animationTime * .5) * .3,
-        .1 + Math.sin(animationTime * 1.5) * .12,
+        Math.sin(animationTime * 0.5) * 0.3,
+        0.1 + Math.sin(animationTime * 1.5) * 0.12,
         -journey * 105
     );
 
-    boat.rotation.z = Math.sin(animationTime) * .025;
-    boat.rotation.x = Math.sin(animationTime * .7) * .015;
+    boat.rotation.z = Math.sin(animationTime) * 0.025;
+    boat.rotation.x = Math.sin(animationTime * 0.7) * 0.015;
 
-    // CHARACTER MOVEMENT
-    character.rotation.y = Math.sin(animationTime * .5) * .08;
+    // Character movement
+    character.rotation.y = Math.sin(animationTime * 0.5) * 0.08;
 
-    // CAMERA FOLLOWS BOAT
-    const cameraX = Math.sin(animationTime * .4) * .8;
-    const cameraY = 7 + Math.sin(animationTime * .5) * .25;
+    // Camera follows the boat
+    const cameraX = Math.sin(animationTime * 0.4) * 0.8;
+    const cameraY = 7 + Math.sin(animationTime * 0.5) * 0.25;
 
-    camera.position.x += (cameraX - camera.position.x) * .025;
-    camera.position.y += (cameraY - camera.position.y) * .025;
-    camera.position.z += (boat.position.z + 18 - camera.position.z) * .025;
+    camera.position.x +=
+        (cameraX - camera.position.x) * 0.025;
+
+    camera.position.y +=
+        (cameraY - camera.position.y) * 0.025;
+
+    camera.position.z +=
+        (boat.position.z + 18 - camera.position.z) * 0.025;
 
     lookTarget.set(
         0,
@@ -1197,26 +1448,28 @@ function animate() {
 
     camera.lookAt(lookTarget);
 
-    // GATE GLOW
-    gateGlow.intensity = 35 + Math.sin(animationTime * 2) * 15;
+    // Gate glow
+    gateGlow.intensity =
+        35 + Math.sin(animationTime * 2) * 15;
 
-    // WATER ANIMATION
-    const waterPositions = water.geometry.attributes.position.array;
+    // Animated water
+    const waterPositions =
+        water.geometry.attributes.position.array;
 
     for (let i = 0; i < waterPositions.length; i += 3) {
         const x = waterPositions[i];
         const y = waterPositions[i + 1];
 
         waterPositions[i + 2] =
-            Math.sin(x * .5 + animationTime * 2) * .12 +
-            Math.cos(y * .3 + animationTime) * .13;
+            Math.sin(x * 0.5 + animationTime * 2) * 0.12 +
+            Math.cos(y * 0.3 + animationTime) * 0.13;
     }
 
     water.geometry.attributes.position.needsUpdate = true;
     water.geometry.computeVertexNormals();
 
-    // FINAL CHALLENGE APPEARS NEAR PALACE
-    if (started && journey > .83 && !unlocked) {
+    // Show challenge near the palace
+    if (started && journey > 0.83 && !unlocked) {
         document.getElementById('challenge').style.display = 'flex';
         document.getElementById('hint').style.opacity = '0';
     }
@@ -1226,79 +1479,21 @@ function animate() {
 
 animate();
 
-// RESPONSIVE
+/* ==================================
+   RESPONSIVE SCREEN
+================================== */
+
 window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
 
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio, 2)
+    );
 });
 
-// FIXED MAGICAL CURSOR
-const magicCursor = document.getElementById("magicCursor");
-
-let mouseX = window.innerWidth / 2;
-let mouseY = window.innerHeight / 2;
-
-let currentX = mouseX;
-let currentY = mouseY;
-
-window.addEventListener("mousemove", (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-
-    // Create magical trail
-    if (Math.random() > 0.65) {
-        const sparkle = document.createElement("div");
-
-        sparkle.className = "cursorSpark";
-        sparkle.style.left = mouseX + "px";
-        sparkle.style.top = mouseY + "px";
-
-        document.body.appendChild(sparkle);
-
-        setTimeout(() => sparkle.remove(), 700);
-    }
-});
-
-function updateMagicCursor() {
-    currentX += (mouseX - currentX) * 0.35;
-    currentY += (mouseY - currentY) * 0.35;
-
-    magicCursor.style.left = currentX + "px";
-    magicCursor.style.top = currentY + "px";
-
-    requestAnimationFrame(updateMagicCursor);
-}
-
-updateMagicCursor();
-
-// Click sparkle explosion
-window.addEventListener("click", (e) => {
-    for (let i = 0; i < 15; i++) {
-        const sparkle = document.createElement("div");
-
-        sparkle.className = "cursorSpark";
-        sparkle.style.left = e.clientX + "px";
-        sparkle.style.top = e.clientY + "px";
-
-        document.body.appendChild(sparkle);
-
-        const x = (Math.random() - 0.5) * 100;
-        const y = (Math.random() - 0.5) * 100;
-
-        sparkle.animate([
-            { transform: "translate(0,0) scale(1)", opacity: 1 },
-            { transform: `translate(${x}px,${y}px) scale(0)`, opacity: 0 }
-        ], {
-            duration: 700,
-            easing: "ease-out"
-        });
-
-        setTimeout(() => sparkle.remove(), 750);
-    }
-});
 </script>
 
 </body>
