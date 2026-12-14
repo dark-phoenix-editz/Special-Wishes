@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Grand Finale 💙</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 50% 100%, #102d70, transparent 65%),
+        linear-gradient(135deg, #020617, #061638, #02091c);
+    color: white;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    text-align: center;
+}
+
+/* GALAXY BACKGROUND */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #80dfff;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.4); }
+}
+
+.aurora {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .15;
+    pointer-events: none;
+    animation: auroraMove 12s ease-in-out infinite alternate;
+}
+
+.aurora.one {
+    background: #008cff;
+    top: -200px;
+    left: -150px;
+}
+
+.aurora.two {
+    background: #753bff;
+    bottom: -250px;
+    right: -150px;
+}
+
+@keyframes auroraMove {
+    to {
+        transform: translate(100px, 80px) scale(1.3);
+    }
+}
+
+/* MAIN CONTENT */
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: min(850px, 92%);
+    margin: auto;
+    padding: 70px 0;
+}
+
+.small-heading {
+    color: #8bdfff;
+    letter-spacing: 6px;
+    font-size: 12px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px #00aaff;
+}
+
+.main-title {
+    font-size: clamp(30px, 7vw, 65px);
+    color: #d8f5ff;
+    text-shadow:
+        0 0 15px #00aaff,
+        0 0 45px #006aff;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.subtitle {
+    color: #b6d8f7;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* STAR CHALLENGE */
+
+.challenge {
+    margin: 65px auto 30px;
+    padding: 35px 20px;
+    width: min(600px, 100%);
+    background: rgba(5, 24, 65, .7);
+    border: 1px solid rgba(103, 209, 255, .4);
+    border-radius: 25px;
+    backdrop-filter: blur(15px);
+    box-shadow:
+        0 0 35px rgba(0, 136, 255, .15),
+        inset 0 0 30px rgba(0, 136, 255, .08);
+}
+
+.challenge h2 {
+    color: #a8eaff;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.challenge p {
+    color: #c7ddf7;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.stars-row {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.mystery-star {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: 1px solid #68cfff;
+    background: rgba(0, 100, 200, .15);
+    color: #8ceaff;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(0, 145, 255, .3);
+    transition: .3s;
+}
+
+.mystery-star:hover {
+    transform: scale(1.15) rotate(15deg);
+    background: rgba(0, 145, 255, .35);
+}
+
+.mystery-star.active {
+    color: #fff4a5;
+    background: rgba(255, 204, 75, .2);
+    border-color: #ffe48a;
+    box-shadow: 0 0 30px #ffc94d;
+    transform: scale(1.1);
+}
+
+.counter {
+    color: #8bdfff;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+/* SECRET CLUE */
+
+.clue {
+    margin-top: 22px;
+    color: #8daed5;
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* UNLOCK BUTTON */
+
+.unlock-button {
+    display: none;
+    margin: 25px auto 0;
+    padding: 15px 35px;
+    border: 1px solid #ffe49a;
+    border-radius: 40px;
+    color: #fff5ce;
+    background: linear-gradient(135deg, #805019, #d49a35);
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(255, 193, 70, .5);
+    animation: glowButton 1.5s infinite alternate;
+}
+
+@keyframes glowButton {
+    to {
+        box-shadow: 0 0 45px #ffcb62;
+    }
+}
+
+/* LETTER */
+
+.letter-section {
+    display: none;
+    margin: 55px auto 0;
+    animation: appear 1.5s ease forwards;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.envelope {
+    font-size: 70px;
+    filter: drop-shadow(0 0 20px #ffc95e);
+    animation: envelopeFloat 2s infinite ease-in-out;
+}
+
+@keyframes envelopeFloat {
+    50% { transform: translateY(-12px) rotate(4deg); }
+}
+
+.letter {
+    margin: 25px auto;
+    width: min(650px, 100%);
+    padding: 40px 28px;
+    border-radius: 25px;
+    background:
+        linear-gradient(145deg, rgba(12, 39, 88, .96), rgba(3, 14, 43, .97));
+    border: 1px solid #d5b76a;
+    box-shadow:
+        0 0 25px rgba(255, 205, 100, .3),
+        inset 0 0 30px rgba(255, 210, 100, .05);
+}
+
+.letter-label {
+    color: #ffdc8b;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.letter h2 {
+    font-size: clamp(25px, 5vw, 38px);
+    color: #d5f3ff;
+    margin-bottom: 25px;
+    text-shadow: 0 0 15px #008cff;
+}
+
+.wish-text {
+    color: #e3edff;
+    line-height: 2;
+    font-size: 15px;
+    white-space: pre-line;
+    min-height: 200px;
+    text-align: left;
+}
+
+.signature {
+    margin-top: 30px;
+    color: #ffda87;
+    font-size: 19px;
+    font-style: italic;
+    opacity: 0;
+    transition: 1.5s;
+}
+
+.signature.show {
+    opacity: 1;
+}
+
+/* FINAL MESSAGE */
+
+.final-message {
+    display: none;
+    margin: 35px auto;
+    color: #b9eaff;
+    font-size: 17px;
+    line-height: 1.9;
+    text-shadow: 0 0 15px #008cff;
+    animation: appear 1.5s ease;
+}
+
+.footer {
+    margin-top: 65px;
+    color: #587da8;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 20;
+    width: 8px;
+    height: 13px;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: 0;
+    }
+}
+
+/* FIREWORKS */
+
+.firework {
+    position: fixed;
+    z-index: 15;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: 0 0 12px currentColor;
+    animation: explode 1.1s ease-out forwards;
+}
+
+@keyframes explode {
+    from {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translate(var(--x), var(--y)) scale(.1);
+        opacity: 0;
+    }
+}
+
+/* HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    color: #64caff;
+    pointer-events: none;
+    z-index: 1;
+    animation: heartRise linear forwards;
+    text-shadow: 0 0 15px #008cff;
+}
+
+@keyframes heartRise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width:600px) {
+    .container {
+        padding-top: 45px;
+    }
+
+    .challenge {
+        padding: 25px 15px;
+    }
+
+    .mystery-star {
+        width: 55px;
+        height: 55px;
+    }
+
+    .letter {
+        padding: 30px 20px;
+    }
+
+    .wish-text {
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<div class="aurora one"></div>
+<div class="aurora two"></div>
+
+<main class="container">
+
+    <p class="small-heading">
+        THE FINAL CHAPTER • MADE WITH CARE
+    </p>
+
+    <h1 class="main-title">
+        ONE LAST SURPRISE 💙
+    </h1>
+
+    <p class="subtitle">
+        Every journey has an ending...<br>
+        But some beautiful memories deserve one more chapter.
+    </p>
+
+    <!-- STAR CHALLENGE -->
+
+    <section class="challenge" id="challenge">
+
+        <h2>✨ The Three Stars of Destiny ✨</h2>
+
+        <p>
+            Before opening your final surprise,<br>
+            collect all three magical stars.
+        </p>
+
+        <div class="stars-row">
+            <button class="mystery-star" data-star="0">☆</button>
+            <button class="mystery-star" data-star="1">☆</button>
+            <button class="mystery-star" data-star="2">☆</button>
+        </div>
+
+        <p class="counter" id="counter">
+            STARS COLLECTED: 0 / 3
+        </p>
+
+        <p class="clue" id="clue">
+            A little hint: The final star is not where you expect it...
+        </p>
+
+        <button class="unlock-button" id="unlockButton">
+            OPEN YOUR FINAL SURPRISE ✨
+        </button>
+
+    </section>
+
+    <!-- FINAL LETTER -->
+
+    <section class="letter-section" id="letterSection">
+
+        <div class="envelope">💌</div>
+
+        <div class="letter">
+
+            <p class="letter-label">
+                A LETTER FROM THE HEART
+            </p>
+
+            <h2 id="letterHeading">
+                Happy Birthday, Beautiful! 💙
+            </h2>
+
+            <p class="wish-text" id="wishText"></p>
+
+            <p class="signature" id="signature">
+                With lots of wishes and smiles... 💙
+            </p>
+
+        </div>
+
+        <div class="final-message" id="finalMessage">
+            <h2>THE END? NO... 💫</h2>
+            <p>
+                The surprises may end here,<br>
+                but the memories made today will always be special.
+            </p>
+            <p style="margin-top:20px;font-size:30px;">
+                💙 ✨ 🦋 🌙
+            </p>
+        </div>
+
+    </section>
+
+    <p class="footer">
+        CREATED WITH A LITTLE MAGIC • FOREVER A SPECIAL DAY
+    </p>
+
+</main>
+
+<script>
+
+/* ================= STARS BACKGROUND ================= */
+
+const starsContainer = document.getElementById("stars");
+
+for (let i = 0; i < 150; i++) {
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    const size = Math.random() * 3 + 1;
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    star.style.animationDuration = 1 + Math.random() * 3 + "s";
+
+    starsContainer.appendChild(star);
+}
+
+/* ================= STAR CHALLENGE ================= */
+
+const starButtons = document.querySelectorAll(".mystery-star");
+const counter = document.getElementById("counter");
+const clue = document.getElementById("clue");
+const unlockButton = document.getElementById("unlockButton");
+
+let collected = 0;
+
+// The third star is the surprise twist.
+// It becomes available after the first two.
+
+starButtons.forEach((button, index) => {
+
+    button.addEventListener("click", () => {
+
+        if (button.classList.contains("active")) {
+            return;
+        }
+
+        // The third star has a special condition.
+        if (index === 2 && collected < 2) {
+            clue.textContent =
+                "✨ The last star is waiting for the first two!";
+            return;
+        }
+
+        button.classList.add("active");
+        button.textContent = "★";
+
+        collected++;
+
+        counter.textContent =
+            "STARS COLLECTED: " + collected + " / 3";
+
+        if (collected === 1) {
+            clue.textContent =
+                "One beautiful star found! Keep going... 💫";
+        }
+
+        if (collected === 2) {
+            clue.textContent =
+                "Two stars are shining! The final one awaits you...";
+        }
+
+        if (collected === 3) {
+            clue.textContent =
+                "You found every star! Your final surprise is ready. 💙";
+
+            unlockButton.style.display = "block";
+
+            launchConfetti(50);
+        }
+
+    });
+
+});
+
+/* ================= OPEN FINAL SURPRISE ================= */
+
+unlockButton.addEventListener("click", () => {
+
+    document.getElementById("challenge").style.display = "none";
+
+    const letterSection =
+        document.getElementById("letterSection");
+
+    letterSection.style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    launchConfetti(180);
+    launchFireworks(12);
+
+    setTimeout(() => {
+        typeWish();
+    }, 1200);
+
+});
+
+/* ================= GRAND BIRTHDAY WISH ================= */
+
+const wish = `On this beautiful day, I wish you a lifetime filled with happiness, peace, laughter and countless reasons to smile.
+
+May every little dream in your heart find its way into reality. May your days be brighter than the stars, your journey more beautiful than a fairytale, and your future filled with wonderful surprises.
+
+Never stop believing in yourself. Never stop being the wonderful person you are. Even on difficult days, remember that you are capable of doing amazing things.
+
+And here's a little secret...
+
+Out of all the surprises, gifts, stars and magical moments in this entire journey, the most beautiful part was simply creating something special to celebrate YOU.
+
+So today, forget every worry, enjoy every little moment and smile as much as you can.
+
+HAPPY BIRTHDAY! 💙
+
+May this new chapter of your life be your most beautiful one yet. ✨`;
+
+let wishIndex = 0;
+
+function typeWish() {
+
+    const wishText = document.getElementById("wishText");
+
+    if (wishIndex < wish.length) {
+
+        wishText.textContent += wish.charAt(wishIndex);
+
+        wishIndex++;
+
+        setTimeout(typeWish, 35);
+
+    } else {
+
+        document.getElementById("signature")
+            .classList.add("show");
+
+        setTimeout(() => {
+
+            document.getElementById("finalMessage")
+                .style.display = "block";
+
+            launchFireworks(18);
+            launchConfetti(100);
+
+        }, 1200);
+
+    }
+
+}
+
+/* ================= CONFETTI ================= */
+
+function launchConfetti(amount) {
+
+    const colors = [
+        "#55dfff",
+        "#ffffff",
+        "#ffda75",
+        "#b18cff",
+        "#ff83c5"
+    ];
+
+    for (let i = 0; i < amount; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 4) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 2 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 7000);
+
+    }
+
+}
+
+/* ================= FIREWORKS ================= */
+
+function launchFireworks(rounds) {
+
+    let round = 0;
+
+    const interval = setInterval(() => {
+
+        const centerX = Math.random() * window.innerWidth;
+        const centerY = Math.random() * window.innerHeight * 0.55;
+
+        const colors = [
+            "#6ceaff",
+            "#ffffff",
+            "#ffd76a",
+            "#a58aff",
+            "#ff91cf"
+        ];
+
+        for (let i = 0; i < 35; i++) {
+
+            const particle = document.createElement("div");
+
+            particle.className = "firework";
+
+            const angle = Math.PI * 2 * i / 35;
+            const distance = 50 + Math.random() * 100;
+
+            particle.style.left = centerX + "px";
+            particle.style.top = centerY + "px";
+
+            particle.style.color =
+                colors[Math.floor(Math.random() * colors.length)];
+
+            particle.style.background = particle.style.color;
+
+            particle.style.setProperty(
+                "--x",
+                Math.cos(angle) * distance + "px"
+            );
+
+            particle.style.setProperty(
+                "--y",
+                Math.sin(angle) * distance + "px"
+            );
+
+            document.body.appendChild(particle);
+
+            setTimeout(() => particle.remove(), 1200);
+
+        }
+
+        round++;
+
+        if (round >= rounds) {
+            clearInterval(interval);
+        }
+
+    }, 250);
+
+}
+
+/* ================= FLOATING HEARTS ================= */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.textContent = Math.random() > 0.5 ? "💙" : "✨";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (12 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
