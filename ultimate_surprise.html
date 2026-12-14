@@ -547,35 +547,50 @@ function createParticles(count, color, spread, size) {
             Math.random() * 50 - 15,
             -Math.random() * spread
         );
-
         speeds.push(Math.random() * 0.025 + 0.005);
     }
 
     const geometry = new THREE.BufferGeometry();
-
     geometry.setAttribute(
         'position',
         new THREE.Float32BufferAttribute(positions, 3)
     );
 
-    const material = new THREE.PointsMaterial({
+    // Soft outer glow, drawn behind the tiny bright particle core.
+    const glowMaterial = new THREE.PointsMaterial({
+        color,
+        size: size * 2.8,
+        transparent: true,
+        opacity: 0.22,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        sizeAttenuation: true
+    });
+
+    const coreMaterial = new THREE.PointsMaterial({
         color,
         size,
         transparent: true,
-        opacity: 0.8,
+        opacity: 0.88,
         blending: THREE.AdditiveBlending,
-        depthWrite: false
+        depthWrite: false,
+        sizeAttenuation: true
     });
 
-    const points = new THREE.Points(geometry, material);
-    universe.add(points);
+    // Both layers share the same moving positions.
+    const glowPoints = new THREE.Points(geometry, glowMaterial);
+    const points = new THREE.Points(geometry, coreMaterial);
+    glowPoints.renderOrder = 1;
+    points.renderOrder = 2;
+    universe.add(glowPoints, points);
 
     return { points, speeds };
 }
 
-const magicBlue = createParticles(4500, 0x27baff, 180, 0.8);
-const magicPurple = createParticles(2500, 0xb68aff, 160, 0.65);
-const magicGold = createParticles(1200, 0xffd98a, 140, 0.7);
+// Tiny ambient fairy-dust particles with a soft luminous halo.
+const magicBlue = createParticles(4500, 0x27baff, 180, 0.12);
+const magicPurple = createParticles(2500, 0xb68aff, 160, 0.10);
+const magicGold = createParticles(1200, 0xffd98a, 140, 0.11);
 
 /* ==================================
    SHOOTING STARS
@@ -587,30 +602,26 @@ for (let i = 0; i < 18; i++) {
     const group = new THREE.Group();
 
     const head = new THREE.Mesh(
-        new THREE.SphereGeometry(
-              Math.random() * 0.025 + 0.012,
-              8,
-              8
-         ),
-        new THREE.MeshBasicMaterial({ color: 0xffffff })
+        new THREE.SphereGeometry(Math.random() * 0.025 + 0.012, 8, 8),
         new THREE.MeshBasicMaterial({
             color: 0x75eaff,
             transparent: true,
-            opacity: 0.85
-         })
+            opacity: 0.95
+        })
     );
-    const glow = new THREE.Sprite(
-    new THREE.SpriteMaterial({
-        color: 0x75eaff,
-        transparent: true,
-        opacity: 0.6,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-     })
-   );
 
-     glow.scale.set(0.35, 0.35, 1);
-     particle.add(glow);
+    const glow = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+            color: 0x75eaff,
+            transparent: true,
+            opacity: 0.6,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+        })
+    );
+    glow.scale.set(0.35, 0.35, 1);
+    head.add(glow);
+
     const tail = new THREE.Mesh(
         new THREE.CylinderGeometry(0.015, 0.07, 2.8, 6),
         new THREE.MeshBasicMaterial({
@@ -622,7 +633,6 @@ for (let i = 0; i < 18; i++) {
 
     tail.rotation.x = Math.PI / 2;
     tail.position.z = 1.2;
-
     group.add(head, tail);
 
     group.position.set(
@@ -703,7 +713,7 @@ water.position.set(0, -1.5, -100);
 
 universe.add(water);
 
-const waterSparkles = createParticles(2200, 0x9beaff, 100, 0.45);
+const waterSparkles = createParticles(2200, 0x9beaff, 100, 0.09);
 
 /* ==================================
    FLOATING ISLANDS
