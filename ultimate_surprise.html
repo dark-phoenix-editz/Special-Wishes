@@ -1,11 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Grand Finale 💙</title>
+<title>The Eternal Birthday Kingdom 💙</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -13,756 +16,1281 @@
 }
 
 body {
-    min-height: 100vh;
     overflow-x: hidden;
-    background:
-        radial-gradient(ellipse at 50% 100%, #102d70, transparent 65%),
-        linear-gradient(135deg, #020617, #061638, #02091c);
+    background: #020617;
     color: white;
-    font-family: 'Trebuchet MS', Arial, sans-serif;
-    text-align: center;
+    font-family: 'Poppins', sans-serif;
 }
 
-/* GALAXY BACKGROUND */
-
-#stars {
+#world {
     position: fixed;
     inset: 0;
-    pointer-events: none;
     z-index: 0;
 }
 
-.star {
-    position: absolute;
-    background: white;
-    border-radius: 50%;
-    box-shadow: 0 0 10px #80dfff;
-    animation: twinkle 2s infinite alternate;
+canvas {
+    display: block;
 }
 
-@keyframes twinkle {
-    from { opacity: .2; transform: scale(.7); }
-    to { opacity: 1; transform: scale(1.4); }
-}
-
-.aurora {
+#overlay {
     position: fixed;
-    width: 500px;
-    height: 500px;
-    border-radius: 50%;
-    filter: blur(110px);
-    opacity: .15;
-    pointer-events: none;
-    animation: auroraMove 12s ease-in-out infinite alternate;
-}
-
-.aurora.one {
-    background: #008cff;
-    top: -200px;
-    left: -150px;
-}
-
-.aurora.two {
-    background: #753bff;
-    bottom: -250px;
-    right: -150px;
-}
-
-@keyframes auroraMove {
-    to {
-        transform: translate(100px, 80px) scale(1.3);
-    }
-}
-
-/* MAIN CONTENT */
-
-.container {
-    position: relative;
+    inset: 0;
     z-index: 2;
-    width: min(850px, 92%);
-    margin: auto;
-    padding: 70px 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at center, transparent 30%, rgba(0,0,25,.35) 100%),
+        linear-gradient(to bottom, rgba(0,0,20,.1), transparent 40%, rgba(0,0,20,.3));
 }
 
-.small-heading {
-    color: #8bdfff;
-    letter-spacing: 6px;
-    font-size: 12px;
-    margin-bottom: 20px;
+#scrollSpace {
+    height: 500vh;
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#intro {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    z-index: 5;
+    padding: 25px;
+    pointer-events: none;
+    transition: opacity 1s ease;
+}
+
+.eyebrow {
+    color: #9bdcff;
+    letter-spacing: 7px;
+    font-size: 11px;
+    margin-bottom: 22px;
     text-shadow: 0 0 15px #00aaff;
 }
 
-.main-title {
-    font-size: clamp(30px, 7vw, 65px);
-    color: #d8f5ff;
-    text-shadow:
-        0 0 15px #00aaff,
-        0 0 45px #006aff;
+#intro h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(32px, 7vw, 75px);
+    color: #e8f8ff;
+    text-shadow: 0 0 20px #159cff, 0 0 55px #006bff;
+    line-height: 1.2;
+}
+
+#intro p {
+    margin-top: 22px;
+    color: #c5eaff;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+#startBtn, #unlockBtn {
+    pointer-events: auto;
+    margin-top: 35px;
+    padding: 15px 35px;
+    border: 1px solid #8cddff;
+    border-radius: 40px;
+    background: linear-gradient(120deg, #0756a8, #132c78, #6425a5);
+    color: white;
     letter-spacing: 3px;
-    margin-bottom: 18px;
-}
-
-.subtitle {
-    color: #b6d8f7;
-    line-height: 1.8;
-    font-size: 15px;
-}
-
-/* STAR CHALLENGE */
-
-.challenge {
-    margin: 65px auto 30px;
-    padding: 35px 20px;
-    width: min(600px, 100%);
-    background: rgba(5, 24, 65, .7);
-    border: 1px solid rgba(103, 209, 255, .4);
-    border-radius: 25px;
-    backdrop-filter: blur(15px);
-    box-shadow:
-        0 0 35px rgba(0, 136, 255, .15),
-        inset 0 0 30px rgba(0, 136, 255, .08);
-}
-
-.challenge h2 {
-    color: #a8eaff;
-    font-size: 22px;
-    margin-bottom: 15px;
-}
-
-.challenge p {
-    color: #c7ddf7;
-    line-height: 1.8;
-    font-size: 14px;
-}
-
-.stars-row {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    margin: 30px 0;
-    flex-wrap: wrap;
-}
-
-.mystery-star {
-    width: 65px;
-    height: 65px;
-    border-radius: 50%;
-    border: 1px solid #68cfff;
-    background: rgba(0, 100, 200, .15);
-    color: #8ceaff;
-    font-size: 30px;
+    font-family: 'Cinzel', serif;
     cursor: pointer;
-    box-shadow: 0 0 20px rgba(0, 145, 255, .3);
+    box-shadow: 0 0 25px #008cff, inset 0 0 15px #8be3ff55;
     transition: .3s;
 }
 
-.mystery-star:hover {
-    transform: scale(1.15) rotate(15deg);
-    background: rgba(0, 145, 255, .35);
+#startBtn:hover, #unlockBtn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 50px #16baff;
 }
 
-.mystery-star.active {
-    color: #fff4a5;
-    background: rgba(255, 204, 75, .2);
-    border-color: #ffe48a;
-    box-shadow: 0 0 30px #ffc94d;
-    transform: scale(1.1);
-}
-
-.counter {
-    color: #8bdfff;
-    letter-spacing: 3px;
-    font-size: 12px;
-}
-
-/* SECRET CLUE */
-
-.clue {
-    margin-top: 22px;
-    color: #8daed5;
-    font-size: 12px;
-    font-style: italic;
-}
-
-/* UNLOCK BUTTON */
-
-.unlock-button {
-    display: none;
-    margin: 25px auto 0;
-    padding: 15px 35px;
-    border: 1px solid #ffe49a;
-    border-radius: 40px;
-    color: #fff5ce;
-    background: linear-gradient(135deg, #805019, #d49a35);
-    font-weight: bold;
-    letter-spacing: 2px;
-    cursor: pointer;
-    box-shadow: 0 0 25px rgba(255, 193, 70, .5);
-    animation: glowButton 1.5s infinite alternate;
-}
-
-@keyframes glowButton {
-    to {
-        box-shadow: 0 0 45px #ffcb62;
-    }
-}
-
-/* LETTER */
-
-.letter-section {
-    display: none;
-    margin: 55px auto 0;
-    animation: appear 1.5s ease forwards;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(40px) scale(.95);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-.envelope {
-    font-size: 70px;
-    filter: drop-shadow(0 0 20px #ffc95e);
-    animation: envelopeFloat 2s infinite ease-in-out;
-}
-
-@keyframes envelopeFloat {
-    50% { transform: translateY(-12px) rotate(4deg); }
-}
-
-.letter {
-    margin: 25px auto;
-    width: min(650px, 100%);
-    padding: 40px 28px;
-    border-radius: 25px;
-    background:
-        linear-gradient(145deg, rgba(12, 39, 88, .96), rgba(3, 14, 43, .97));
-    border: 1px solid #d5b76a;
-    box-shadow:
-        0 0 25px rgba(255, 205, 100, .3),
-        inset 0 0 30px rgba(255, 210, 100, .05);
-}
-
-.letter-label {
-    color: #ffdc8b;
-    letter-spacing: 5px;
+#hint {
+    position: fixed;
+    bottom: 25px;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    text-align: center;
+    color: #a9dfff;
     font-size: 11px;
-    margin-bottom: 20px;
+    letter-spacing: 3px;
+    pointer-events: none;
+    text-shadow: 0 0 12px #008cff;
+    transition: opacity .5s;
 }
 
-.letter h2 {
-    font-size: clamp(25px, 5vw, 38px);
-    color: #d5f3ff;
+#challenge {
+    position: fixed;
+    inset: 0;
+    z-index: 8;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    background: radial-gradient(ellipse, #071c49bb, #020617aa);
+    backdrop-filter: blur(4px);
+    padding: 20px;
+}
+
+#challenge h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(25px, 5vw, 43px);
+    color: #c8efff;
+    text-shadow: 0 0 25px #00aaff;
+}
+
+#challenge p {
+    color: #c6e9ff;
+    margin: 15px 0 30px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.crystals {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.crystal {
+    width: 85px;
+    height: 105px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    filter: drop-shadow(0 0 12px #00aaff);
+    transition: .4s;
+    animation: crystalFloat 2s ease-in-out infinite alternate;
+}
+
+.crystal:nth-child(2) {
+    animation-delay: .5s;
+}
+
+.crystal:nth-child(3) {
+    animation-delay: 1s;
+}
+
+.crystal:hover {
+    transform: scale(1.25);
+    filter: drop-shadow(0 0 30px #9beaff);
+}
+
+.crystal.active {
+    filter: drop-shadow(0 0 30px #ffffff);
+    transform: scale(1.3);
+}
+
+@keyframes crystalFloat {
+    from { transform: translateY(0); }
+    to { transform: translateY(-13px); }
+}
+
+#letter {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(ellipse, #061d49dd, #020617ee);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    transition: opacity 1.5s;
+}
+
+#letter.show {
+    opacity: 1;
+}
+
+.letterBox {
+    width: min(650px, 95vw);
+    max-height: 85vh;
+    overflow-y: auto;
+    text-align: center;
+    padding: 35px 25px;
+    border: 1px solid #8bdcff88;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #0a2452ee, #101039ee);
+    box-shadow: 0 0 40px #008cff55, inset 0 0 30px #60cfff22;
+    animation: letterAppear 1.5s ease;
+}
+
+@keyframes letterAppear {
+    from { transform: translateY(70px) scale(.8); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.letterBox h2 {
+    font-family: 'Cinzel', serif;
+    color: #d9f5ff;
+    font-size: clamp(25px, 5vw, 40px);
+    text-shadow: 0 0 20px #00aaff;
     margin-bottom: 25px;
-    text-shadow: 0 0 15px #008cff;
 }
 
-.wish-text {
-    color: #e3edff;
-    line-height: 2;
-    font-size: 15px;
+#wishText {
+    color: #d4eaff;
+    font-size: 14px;
+    line-height: 2.1;
     white-space: pre-line;
-    min-height: 200px;
-    text-align: left;
+    min-height: 160px;
 }
 
-.signature {
-    margin-top: 30px;
-    color: #ffda87;
-    font-size: 19px;
-    font-style: italic;
+#signature {
+    margin-top: 25px;
+    color: #91ddff;
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
     opacity: 0;
     transition: 1.5s;
 }
 
-.signature.show {
+#signature.show {
     opacity: 1;
 }
 
-/* FINAL MESSAGE */
-
-.final-message {
-    display: none;
-    margin: 35px auto;
-    color: #b9eaff;
-    font-size: 17px;
-    line-height: 1.9;
-    text-shadow: 0 0 15px #008cff;
-    animation: appear 1.5s ease;
-}
-
-.footer {
-    margin-top: 65px;
-    color: #587da8;
-    font-size: 11px;
-    letter-spacing: 3px;
-}
-
-/* CONFETTI */
-
-.confetti {
-    position: fixed;
-    top: -20px;
-    z-index: 20;
-    width: 8px;
-    height: 13px;
-    pointer-events: none;
-    animation: fall linear forwards;
-}
-
-@keyframes fall {
-    to {
-        transform: translateY(110vh) rotate(900deg);
-        opacity: 0;
-    }
-}
-
-/* FIREWORKS */
-
-.firework {
-    position: fixed;
-    z-index: 15;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    pointer-events: none;
-    box-shadow: 0 0 12px currentColor;
-    animation: explode 1.1s ease-out forwards;
-}
-
-@keyframes explode {
-    from {
-        transform: translate(0, 0) scale(1);
-        opacity: 1;
-    }
-    to {
-        transform: translate(var(--x), var(--y)) scale(.1);
-        opacity: 0;
-    }
-}
-
-/* HEARTS */
-
-.heart {
-    position: fixed;
-    bottom: -40px;
-    color: #64caff;
-    pointer-events: none;
-    z-index: 1;
-    animation: heartRise linear forwards;
-    text-shadow: 0 0 15px #008cff;
-}
-
-@keyframes heartRise {
-    to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
+#replayBtn {
+    margin-top: 25px;
+    padding: 12px 28px;
+    background: transparent;
+    color: #c9edff;
+    border: 1px solid #79cfff;
+    border-radius: 30px;
+    cursor: pointer;
+    letter-spacing: 2px;
 }
 
 @media(max-width:600px) {
-    .container {
-        padding-top: 45px;
-    }
+    .crystals { gap: 12px; }
+    .crystal { width: 65px; font-size: 43px; }
+    .letterBox { padding: 28px 18px; }
+}
+  /* MAGICAL CURSOR */
+* {
+    cursor: none;
+}
 
-    .challenge {
-        padding: 25px 15px;
-    }
+#magicCursor {
+    position: fixed;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #66d9ff;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 12px #00aaff, 0 0 25px #008cff;
+}
 
-    .mystery-star {
-        width: 55px;
-        height: 55px;
-    }
+.cursorDot {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: #ffffff;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 0 12px #00c8ff;
+}
 
-    .letter {
-        padding: 30px 20px;
-    }
+.cursorSpark {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: #8ceaff;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    box-shadow: 0 0 12px #00aaff;
+    animation: sparkleFade .8s forwards;
+}
 
-    .wish-text {
-        font-size: 14px;
+@keyframes sparkleFade {
+    to {
+        opacity: 0;
+        transform: translateY(-25px) scale(0);
     }
 }
+
+@media (hover: none), (pointer: coarse) {
+    * {
+        cursor: auto;
+    }
+    #magicCursor, .cursorDot, .cursorSpark {
+        display: none;
+    }
+}  
 </style>
 </head>
 
 <body>
 
-<div id="stars"></div>
+<div id="magicCursor"></div>    
+<div id="world"></div>
+<div id="overlay"></div>
+<div id="scrollSpace"></div>
 
-<div class="aurora one"></div>
-<div class="aurora two"></div>
+<div id="intro">
+    <div class="eyebrow">A JOURNEY BEYOND THE STARS</div>
+    <h1>THE ETERNAL<br>BIRTHDAY KINGDOM</h1>
+    <p>A final surprise is waiting beyond the heavens...</p>
+    <button id="startBtn">BEGIN THE FINAL JOURNEY ✦</button>
+</div>
 
-<main class="container">
+<div id="hint">SCROLL TO CONTINUE YOUR JOURNEY ✧</div>
 
-    <p class="small-heading">
-        THE FINAL CHAPTER • MADE WITH CARE
-    </p>
+<div id="challenge">
+    <h2>The Three Celestial Crystals</h2>
+    <p>Awaken all three crystals to reveal the kingdom's final secret.</p>
+    <div class="crystals">
+        <div class="crystal" data-id="0">💎</div>
+        <div class="crystal" data-id="1">🔮</div>
+        <div class="crystal" data-id="2">✨</div>
+    </div>
+    <button id="unlockBtn" style="display:none">AWAKEN THE HEAVENS ✦</button>
+</div>
 
-    <h1 class="main-title">
-        ONE LAST SURPRISE 💙
-    </h1>
+<div id="letter">
+    <div class="letterBox">
+        <div style="font-size:35px;margin-bottom:12px">🌌 ✨ 💙 ✨ 🌌</div>
+        <h2>To My Birthday Star</h2>
+        <div id="wishText"></div>
+        <div id="signature">HAPPY BIRTHDAY! 💙</div>
+        <button id="replayBtn">EXPERIENCE THE MAGIC AGAIN</button>
+    </div>
+</div>
 
-    <p class="subtitle">
-        Every journey has an ending...<br>
-        But some beautiful memories deserve one more chapter.
-    </p>
-
-    <!-- STAR CHALLENGE -->
-
-    <section class="challenge" id="challenge">
-
-        <h2>✨ The Three Stars of Destiny ✨</h2>
-
-        <p>
-            Before opening your final surprise,<br>
-            collect all three magical stars.
-        </p>
-
-        <div class="stars-row">
-            <button class="mystery-star" data-star="0">☆</button>
-            <button class="mystery-star" data-star="1">☆</button>
-            <button class="mystery-star" data-star="2">☆</button>
-        </div>
-
-        <p class="counter" id="counter">
-            STARS COLLECTED: 0 / 3
-        </p>
-
-        <p class="clue" id="clue">
-            A little hint: The final star is not where you expect it...
-        </p>
-
-        <button class="unlock-button" id="unlockButton">
-            OPEN YOUR FINAL SURPRISE ✨
-        </button>
-
-    </section>
-
-    <!-- FINAL LETTER -->
-
-    <section class="letter-section" id="letterSection">
-
-        <div class="envelope">💌</div>
-
-        <div class="letter">
-
-            <p class="letter-label">
-                A LETTER FROM THE HEART
-            </p>
-
-            <h2 id="letterHeading">
-                Happy Birthday, Beautiful! 💙
-            </h2>
-
-            <p class="wish-text" id="wishText"></p>
-
-            <p class="signature" id="signature">
-                With lots of wishes and smiles... 💙
-            </p>
-
-        </div>
-
-        <div class="final-message" id="finalMessage">
-            <h2>THE END? NO... 💫</h2>
-            <p>
-                The surprises may end here,<br>
-                but the memories made today will always be special.
-            </p>
-            <p style="margin-top:20px;font-size:30px;">
-                💙 ✨ 🦋 🌙
-            </p>
-        </div>
-
-    </section>
-
-    <p class="footer">
-        CREATED WITH A LITTLE MAGIC • FOREVER A SPECIAL DAY
-    </p>
-
-</main>
-
-<script>
-
-/* ================= STARS BACKGROUND ================= */
-
-const starsContainer = document.getElementById("stars");
-
-for (let i = 0; i < 150; i++) {
-    const star = document.createElement("div");
-
-    star.className = "star";
-
-    const size = Math.random() * 3 + 1;
-
-    star.style.width = size + "px";
-    star.style.height = size + "px";
-    star.style.left = Math.random() * 100 + "%";
-    star.style.top = Math.random() * 100 + "%";
-    star.style.animationDelay = Math.random() * 3 + "s";
-    star.style.animationDuration = 1 + Math.random() * 3 + "s";
-
-    starsContainer.appendChild(star);
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
 }
+</script>
 
-/* ================= STAR CHALLENGE ================= */
+<script type="module">
+import * as THREE from 'three';
 
-const starButtons = document.querySelectorAll(".mystery-star");
-const counter = document.getElementById("counter");
-const clue = document.getElementById("clue");
-const unlockButton = document.getElementById("unlockButton");
+const birthdayName =
+    sessionStorage.getItem('birthdayUserName') || 'Birthday Star';
 
-let collected = 0;
+const world = document.getElementById('world');
 
-// The third star is the surprise twist.
-// It becomes available after the first two.
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x020617);
+scene.fog = new THREE.FogExp2(0x030b27, 0.009);
 
-starButtons.forEach((button, index) => {
+const camera = new THREE.PerspectiveCamera(
+    65,
+    window.innerWidth / window.innerHeight,
+    0.1,
+    1500
+);
 
-    button.addEventListener("click", () => {
+camera.position.set(0, 9, 22);
 
-        if (button.classList.contains("active")) {
-            return;
-        }
-
-        // The third star has a special condition.
-        if (index === 2 && collected < 2) {
-            clue.textContent =
-                "✨ The last star is waiting for the first two!";
-            return;
-        }
-
-        button.classList.add("active");
-        button.textContent = "★";
-
-        collected++;
-
-        counter.textContent =
-            "STARS COLLECTED: " + collected + " / 3";
-
-        if (collected === 1) {
-            clue.textContent =
-                "One beautiful star found! Keep going... 💫";
-        }
-
-        if (collected === 2) {
-            clue.textContent =
-                "Two stars are shining! The final one awaits you...";
-        }
-
-        if (collected === 3) {
-            clue.textContent =
-                "You found every star! Your final surprise is ready. 💙";
-
-            unlockButton.style.display = "block";
-
-            launchConfetti(50);
-        }
-
-    });
-
+const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: false
 });
 
-/* ================= OPEN FINAL SURPRISE ================= */
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.35;
+world.appendChild(renderer.domElement);
 
-unlockButton.addEventListener("click", () => {
+// LIGHTING
+scene.add(new THREE.AmbientLight(0x8abfff, 1.1));
 
-    document.getElementById("challenge").style.display = "none";
+const moonLight = new THREE.PointLight(0x42aaff, 180, 250);
+moonLight.position.set(0, 28, -65);
+scene.add(moonLight);
 
-    const letterSection =
-        document.getElementById("letterSection");
+const palaceLight = new THREE.PointLight(0x9b6dff, 100, 150);
+palaceLight.position.set(0, 15, -100);
+scene.add(palaceLight);
 
-    letterSection.style.display = "block";
+// GROUPS
+const universe = new THREE.Group();
+scene.add(universe);
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+// MATERIALS
+const blueCrystal = new THREE.MeshStandardMaterial({
+    color: 0x38baff,
+    emissive: 0x0077ff,
+    emissiveIntensity: 2.5,
+    metalness: 0.4,
+    roughness: 0.15
+});
+
+const goldMaterial = new THREE.MeshStandardMaterial({
+    color: 0xffd98a,
+    emissive: 0xffa51c,
+    emissiveIntensity: 1.4,
+    metalness: 0.7,
+    roughness: 0.25
+});
+
+const darkStone = new THREE.MeshStandardMaterial({
+    color: 0x101b4b,
+    metalness: 0.5,
+    roughness: 0.7
+});
+
+// STARS
+function createStars(count, spread, size, color) {
+    const positions = [];
+
+    for (let i = 0; i < count; i++) {
+        positions.push(
+            (Math.random() - .5) * spread,
+            Math.random() * spread * .8 - 10,
+            -Math.random() * spread
+        );
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute(
+        'position',
+        new THREE.Float32BufferAttribute(positions, 3)
+    );
+
+    const material = new THREE.PointsMaterial({
+        color,
+        size,
+        transparent: true,
+        opacity: .9,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
     });
 
-    launchConfetti(180);
-    launchFireworks(12);
+    const stars = new THREE.Points(geometry, material);
+    universe.add(stars);
+    return stars;
+}
+
+const starsA = createStars(7000, 500, .65, 0x8bdcff);
+const starsB = createStars(3500, 400, 1.2, 0x9d8cff);
+
+// MAGICAL PARTICLES
+function createParticles(count, color, spread, size) {
+    const positions = [];
+    const speeds = [];
+
+    for (let i = 0; i < count; i++) {
+        positions.push(
+            (Math.random() - .5) * spread,
+            Math.random() * 50 - 15,
+            -Math.random() * spread
+        );
+        speeds.push(Math.random() * .025 + .005);
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute(
+        'position',
+        new THREE.Float32BufferAttribute(positions, 3)
+    );
+
+    const material = new THREE.PointsMaterial({
+        color,
+        size,
+        transparent: true,
+        opacity: .8,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+    });
+
+    const points = new THREE.Points(geometry, material);
+    universe.add(points);
+
+    return { points, speeds };
+}
+
+const magicBlue = createParticles(4500, 0x27baff, 180, .8);
+const magicPurple = createParticles(2500, 0xb68aff, 160, .65);
+const magicGold = createParticles(1200, 0xffd98a, 140, .7);
+
+// SHOOTING STARS
+const shootingStars = [];
+
+for (let i = 0; i < 18; i++) {
+    const group = new THREE.Group();
+
+    const head = new THREE.Mesh(
+        new THREE.SphereGeometry(.12, 8, 8),
+        new THREE.MeshBasicMaterial({ color: 0xffffff })
+    );
+
+    const tail = new THREE.Mesh(
+        new THREE.CylinderGeometry(.015, .07, 2.8, 6),
+        new THREE.MeshBasicMaterial({
+            color: 0x55caff,
+            transparent: true,
+            opacity: .65
+        })
+    );
+
+    tail.rotation.x = Math.PI / 2;
+    tail.position.z = 1.2;
+
+    group.add(head, tail);
+    group.position.set(
+        (Math.random() - .5) * 100,
+        Math.random() * 35,
+        -Math.random() * 150
+    );
+
+    universe.add(group);
+    shootingStars.push(group);
+}
+
+// MOON
+const moon = new THREE.Mesh(
+    new THREE.SphereGeometry(5, 64, 64),
+    new THREE.MeshBasicMaterial({ color: 0xd5f2ff })
+);
+
+moon.position.set(0, 28, -115);
+universe.add(moon);
+
+const moonGlow = new THREE.PointLight(0x72caff, 240, 180);
+moonGlow.position.copy(moon.position);
+universe.add(moonGlow);
+
+// FLOATING CRYSTALS
+const floatingCrystals = [];
+
+for (let i = 0; i < 85; i++) {
+    const crystal = new THREE.Mesh(
+        new THREE.OctahedronGeometry(
+            Math.random() * .4 + .2,
+            0
+        ),
+        new THREE.MeshStandardMaterial({
+            color: i % 2 ? 0x3eaeff : 0x9a73ff,
+            emissive: i % 2 ? 0x0066ff : 0x4711bb,
+            emissiveIntensity: 2
+        })
+    );
+
+    crystal.position.set(
+        (Math.random() - .5) * 65,
+        Math.random() * 30 - 5,
+        -Math.random() * 150
+    );
+
+    universe.add(crystal);
+    floatingCrystals.push(crystal);
+}
+
+// MAGICAL WATER RIVER
+const waterGeometry = new THREE.PlaneGeometry(45, 260, 100, 250);
+
+const waterMaterial = new THREE.MeshStandardMaterial({
+    color: 0x073c82,
+    emissive: 0x002e77,
+    emissiveIntensity: .8,
+    metalness: .85,
+    roughness: .17,
+    transparent: true,
+    opacity: .93
+});
+
+const water = new THREE.Mesh(waterGeometry, waterMaterial);
+water.rotation.x = -Math.PI / 2;
+water.position.set(0, -1.5, -100);
+universe.add(water);
+
+// WATER SPARKLES
+const waterSparkles = createParticles(2200, 0x9beaff, 100, .45);
+
+// RIVER EDGE ISLANDS
+function createIsland(x, z, scale = 1) {
+    const island = new THREE.Group();
+
+    const rock = new THREE.Mesh(
+        new THREE.CylinderGeometry(
+            5 * scale,
+            3.4 * scale,
+            4 * scale,
+            9
+        ),
+        darkStone
+    );
+
+    rock.position.y = -2;
+    island.add(rock);
+
+    const top = new THREE.Mesh(
+        new THREE.CylinderGeometry(
+            5.1 * scale,
+            5.1 * scale,
+            .7 * scale,
+            10
+        ),
+        new THREE.MeshStandardMaterial({
+            color: 0x123b69,
+            emissive: 0x052a5e
+        })
+    );
+
+    top.position.y = .1;
+    island.add(top);
+
+    for (let i = 0; i < 7; i++) {
+        const tree = new THREE.Mesh(
+            new THREE.ConeGeometry(.55 * scale, 3 * scale, 7),
+            new THREE.MeshStandardMaterial({
+                color: 0x123d63,
+                emissive: 0x052c4a
+            })
+        );
+
+        tree.position.set(
+            (Math.random() - .5) * 7 * scale,
+            2 * scale,
+            (Math.random() - .5) * 7 * scale
+        );
+
+        island.add(tree);
+    }
+
+    island.position.set(x, 0, z);
+    universe.add(island);
+    return island;
+}
+
+for (let i = 0; i < 22; i++) {
+    createIsland(
+        (i % 2 ? 1 : -1) * (16 + Math.random() * 9),
+        -i * 10 - 15,
+        .7 + Math.random() * .65
+    );
+}
+
+// CELESTIAL PALACE
+const palace = new THREE.Group();
+palace.position.set(0, 0, -125);
+universe.add(palace);
+
+const palaceBase = new THREE.Mesh(
+    new THREE.CylinderGeometry(16, 19, 5, 12),
+    new THREE.MeshStandardMaterial({
+        color: 0x253e83,
+        metalness: .6,
+        roughness: .3
+    })
+);
+palaceBase.position.y = -1;
+palace.add(palaceBase);
+
+// PALACE TOWERS
+for (let i = 0; i < 9; i++) {
+    const angle = i / 9 * Math.PI * 2;
+    const radius = 10;
+
+    const tower = new THREE.Group();
+
+    const body = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.2, 1.7, 12, 8),
+        goldMaterial
+    );
+    body.position.y = 6;
+    tower.add(body);
+
+    const roof = new THREE.Mesh(
+        new THREE.ConeGeometry(2, 4, 8),
+        blueCrystal
+    );
+    roof.position.y = 14;
+    tower.add(roof);
+
+    tower.position.set(
+        Math.cos(angle) * radius,
+        0,
+        Math.sin(angle) * radius
+    );
+
+    palace.add(tower);
+}
+
+// PALACE CENTRAL STRUCTURE
+const palaceBody = new THREE.Mesh(
+    new THREE.BoxGeometry(13, 13, 5),
+    new THREE.MeshStandardMaterial({
+        color: 0x183e7a,
+        metalness: .7,
+        roughness: .25
+    })
+);
+palaceBody.position.set(0, 6, -1);
+palace.add(palaceBody);
+
+// HEAVEN GATE
+const gate = new THREE.Group();
+gate.position.set(0, 5, -3.7);
+palace.add(gate);
+
+const doorMaterial = new THREE.MeshStandardMaterial({
+    color: 0x164b9c,
+    emissive: 0x0755c5,
+    emissiveIntensity: 1.5,
+    metalness: .8,
+    roughness: .2
+});
+
+const leftDoor = new THREE.Mesh(
+    new BoxGeometry(3.2, 9, .7),
+    doorMaterial
+);
+
+const rightDoor = new THREE.Mesh(
+    new BoxGeometry(3.2, 9, .7),
+    doorMaterial
+);
+
+leftDoor.position.x = -1.6;
+rightDoor.position.x = 1.6;
+gate.add(leftDoor, rightDoor);
+
+// GATE FRAME
+const frame = new THREE.Mesh(
+    new THREE.TorusGeometry(4.2, .25, 12, 64, Math.PI),
+    goldMaterial
+);
+frame.position.y = 4.5;
+frame.rotation.z = Math.PI;
+gate.add(frame);
+
+// GATE GLOW
+const gateGlow = new THREE.PointLight(0x42baff, 0, 40);
+gateGlow.position.set(0, 6, -2);
+palace.add(gateGlow);
+
+// FLOATING RUNES
+const runes = [];
+
+for (let i = 0; i < 30; i++) {
+    const rune = new THREE.Mesh(
+        new THREE.TorusGeometry(.3 + Math.random() * .4, .04, 8, 20),
+        blueCrystal
+    );
+
+    const angle = i / 30 * Math.PI * 2;
+    rune.position.set(
+        Math.cos(angle) * (8 + Math.random() * 5),
+        3 + Math.random() * 15,
+        Math.sin(angle) * 8
+    );
+
+    palace.add(rune);
+    runes.push(rune);
+}
+
+// BOAT
+const boat = new THREE.Group();
+universe.add(boat);
+
+const woodMaterial = new THREE.MeshStandardMaterial({
+    color: 0x70421e,
+    roughness: .55,
+    metalness: .15
+});
+
+const hull = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.3, 2.2, 7, 10),
+    woodMaterial
+);
+
+hull.rotation.z = Math.PI / 2;
+hull.rotation.x = Math.PI / 2;
+hull.scale.set(1, .45, 1);
+hull.position.y = -.3;
+boat.add(hull);
+
+const boatDeck = new THREE.Mesh(
+    new THREE.BoxGeometry(3.2, .35, 6),
+    woodMaterial
+);
+boatDeck.position.y = .15;
+boat.add(boatDeck);
+
+// BOAT GOLD TRIM
+const trim = new THREE.Mesh(
+    new THREE.TorusGeometry(1.3, .09, 8, 32),
+    goldMaterial
+);
+trim.rotation.x = Math.PI / 2;
+trim.position.y = .1;
+boat.add(trim);
+
+// 3D CHARACTER
+const character = new THREE.Group();
+boat.add(character);
+
+const body = new THREE.Mesh(
+    new THREE.CapsuleGeometry(.55, 1.1, 5, 12),
+    new THREE.MeshStandardMaterial({
+        color: 0x101a38,
+        roughness: .8
+    })
+);
+body.position.y = 1.3;
+character.add(body);
+
+const head = new THREE.Mesh(
+    new THREE.SphereGeometry(.52, 24, 24),
+    new THREE.MeshStandardMaterial({
+        color: 0xd4a77d,
+        roughness: .8
+    })
+);
+head.position.y = 2.2;
+character.add(head);
+
+const hair = new THREE.Mesh(
+    new THREE.SphereGeometry(.54, 20, 12, 0, Math.PI * 2, 0, Math.PI * .5),
+    new THREE.MeshStandardMaterial({
+        color: 0x11111b,
+        roughness: .8
+    })
+);
+hair.position.y = 2.45;
+character.add(hair);
+
+// CAMERA FOLLOW TARGET
+const lookTarget = new THREE.Vector3(0, 3, -12);
+
+// SCROLL PROGRESS
+let progress = 0;
+let started = false;
+let unlocked = false;
+let animationTime = 0;
+
+document.getElementById('startBtn').addEventListener('click', () => {
+    started = true;
+    document.getElementById('intro').style.opacity = '0';
+    document.getElementById('hint').style.opacity = '1';
 
     setTimeout(() => {
-        typeWish();
-    }, 1200);
-
+        document.getElementById('intro').style.display = 'none';
+    }, 1100);
 });
 
-/* ================= GRAND BIRTHDAY WISH ================= */
+window.addEventListener('scroll', () => {
+    if (!started) return;
 
-const wish = `On this beautiful day, I wish you a lifetime filled with happiness, peace, laughter and countless reasons to smile.
+    const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
 
-May every little dream in your heart find its way into reality. May your days be brighter than the stars, your journey more beautiful than a fairytale, and your future filled with wonderful surprises.
+    progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+});
 
-Never stop believing in yourself. Never stop being the wonderful person you are. Even on difficult days, remember that you are capable of doing amazing things.
+// CRYSTAL CHALLENGE
+const crystals = document.querySelectorAll('.crystal');
+const collected = new Set();
 
-And here's a little secret...
+crystals.forEach(crystal => {
+    crystal.addEventListener('click', () => {
+        const id = Number(crystal.dataset.id);
 
-Out of all the surprises, gifts, stars and magical moments in this entire journey, the most beautiful part was simply creating something special to celebrate YOU.
+        if (collected.has(id)) return;
 
-So today, forget every worry, enjoy every little moment and smile as much as you can.
+        collected.add(id);
+        crystal.classList.add('active');
+        crystal.textContent = '🌟';
 
-HAPPY BIRTHDAY! 💙
+        if (collected.size === 3) {
+            document.getElementById('unlockBtn').style.display = 'inline-block';
+        }
+    });
+});
 
-May this new chapter of your life be your most beautiful one yet. ✨`;
+// FINAL GATE OPENING
+document.getElementById('unlockBtn').addEventListener('click', () => {
+    if (collected.size !== 3) return;
 
-let wishIndex = 0;
+    unlocked = true;
+
+    document.getElementById('challenge').style.display = 'none';
+
+    gateGlow.intensity = 200;
+    gateGlow.color.set(0x9cecff);
+
+    // Open both doors
+    let opening = 0;
+
+    const doorAnimation = setInterval(() => {
+        opening += .035;
+
+        leftDoor.rotation.y = opening;
+        rightDoor.rotation.y = -opening;
+
+        if (opening >= 1.5) {
+            clearInterval(doorAnimation);
+            showLetter();
+        }
+    }, 30);
+
+    burstMagic();
+});
+
+// GRAND PARTICLE EXPLOSION
+function burstMagic() {
+    const positions = [];
+
+    for (let i = 0; i < 1800; i++) {
+        positions.push(0, 5, -125);
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute(
+        'position',
+        new THREE.Float32BufferAttribute(positions, 3)
+    );
+
+    const material = new THREE.PointsMaterial({
+        color: 0x9deaff,
+        size: 1.3,
+        transparent: true,
+        blending: THREE.AdditiveBlending
+    });
+
+    const burst = new THREE.Points(geometry, material);
+    universe.add(burst);
+
+    const velocities = [];
+
+    for (let i = 0; i < 1800; i++) {
+        velocities.push(
+            (Math.random() - .5) * 1.4,
+            (Math.random() - .5) * 1.4,
+            (Math.random() - .5) * 1.4
+        );
+    }
+
+    let life = 0;
+
+    const timer = setInterval(() => {
+        const array = geometry.attributes.position.array;
+
+        for (let i = 0; i < 1800; i++) {
+            array[i * 3] += velocities[i * 3];
+            array[i * 3 + 1] += velocities[i * 3 + 1];
+            array[i * 3 + 2] += velocities[i * 3 + 2];
+        }
+
+        geometry.attributes.position.needsUpdate = true;
+        material.opacity -= .012;
+        life++;
+
+        if (life > 75) {
+            clearInterval(timer);
+            universe.remove(burst);
+            geometry.dispose();
+            material.dispose();
+        }
+    }, 25);
+}
+
+// WISH LETTER
+function showLetter() {
+    const letter = document.getElementById('letter');
+    letter.style.display = 'flex';
+
+    setTimeout(() => {
+        letter.classList.add('show');
+        typeWish();
+    }, 100);
+}
+
+const wish = `Dear ${birthdayName},
+
+Some journeys are not measured by distance, but by the happiness they bring.
+
+Today, this entire magical universe has one purpose: to celebrate someone whose presence makes ordinary moments feel extraordinary.
+
+May your days be filled with unexpected happiness, beautiful memories, genuine laughter and dreams that slowly turn into reality.
+
+When life feels like a dark sky, may you always discover a little light waiting among the stars.
+
+May every new chapter bring you wonderful adventures, kind people, peaceful moments and countless reasons to smile.
+
+Never stop discovering, dreaming and becoming the wonderful person you are.
+
+And remember...
+
+The most magical part of this universe isn't the stars, the palace or the endless sky.
+
+It's the fact that today, this little universe exists to celebrate YOU.
+
+With the warmest wishes,
+May your story always shine brighter than the stars. 💙`;
 
 function typeWish() {
+    const output = document.getElementById('wishText');
+    const signature = document.getElementById('signature');
 
-    const wishText = document.getElementById("wishText");
+    output.textContent = '';
+    signature.classList.remove('show');
 
-    if (wishIndex < wish.length) {
-
-        wishText.textContent += wish.charAt(wishIndex);
-
-        wishIndex++;
-
-        setTimeout(typeWish, 35);
-
-    } else {
-
-        document.getElementById("signature")
-            .classList.add("show");
-
-        setTimeout(() => {
-
-            document.getElementById("finalMessage")
-                .style.display = "block";
-
-            launchFireworks(18);
-            launchConfetti(100);
-
-        }, 1200);
-
-    }
-
-}
-
-/* ================= CONFETTI ================= */
-
-function launchConfetti(amount) {
-
-    const colors = [
-        "#55dfff",
-        "#ffffff",
-        "#ffda75",
-        "#b18cff",
-        "#ff83c5"
-    ];
-
-    for (let i = 0; i < amount; i++) {
-
-        const piece = document.createElement("div");
-
-        piece.className = "confetti";
-
-        piece.style.left = Math.random() * 100 + "vw";
-        piece.style.background =
-            colors[Math.floor(Math.random() * colors.length)];
-
-        piece.style.animationDuration =
-            (2 + Math.random() * 4) + "s";
-
-        piece.style.animationDelay =
-            Math.random() * 2 + "s";
-
-        document.body.appendChild(piece);
-
-        setTimeout(() => piece.remove(), 7000);
-
-    }
-
-}
-
-/* ================= FIREWORKS ================= */
-
-function launchFireworks(rounds) {
-
-    let round = 0;
+    let i = 0;
 
     const interval = setInterval(() => {
+        output.textContent += wish.charAt(i);
+        i++;
 
-        const centerX = Math.random() * window.innerWidth;
-        const centerY = Math.random() * window.innerHeight * 0.55;
-
-        const colors = [
-            "#6ceaff",
-            "#ffffff",
-            "#ffd76a",
-            "#a58aff",
-            "#ff91cf"
-        ];
-
-        for (let i = 0; i < 35; i++) {
-
-            const particle = document.createElement("div");
-
-            particle.className = "firework";
-
-            const angle = Math.PI * 2 * i / 35;
-            const distance = 50 + Math.random() * 100;
-
-            particle.style.left = centerX + "px";
-            particle.style.top = centerY + "px";
-
-            particle.style.color =
-                colors[Math.floor(Math.random() * colors.length)];
-
-            particle.style.background = particle.style.color;
-
-            particle.style.setProperty(
-                "--x",
-                Math.cos(angle) * distance + "px"
-            );
-
-            particle.style.setProperty(
-                "--y",
-                Math.sin(angle) * distance + "px"
-            );
-
-            document.body.appendChild(particle);
-
-            setTimeout(() => particle.remove(), 1200);
-
-        }
-
-        round++;
-
-        if (round >= rounds) {
+        if (i >= wish.length) {
             clearInterval(interval);
+            signature.classList.add('show');
+            confettiBurst();
+        }
+    }, 32);
+}
+
+// CONFETTI
+function confettiBurst() {
+    const colors = [0x42caff, 0xb18aff, 0xffdf8a, 0xffffff];
+
+    for (let i = 0; i < 130; i++) {
+        const particle = new THREE.Mesh(
+            new THREE.SphereGeometry(.09, 6, 6),
+            new THREE.MeshBasicMaterial({
+                color: colors[Math.floor(Math.random() * colors.length)]
+            })
+        );
+
+        particle.position.set(
+            (Math.random() - .5) * 10,
+            8 + Math.random() * 8,
+            -5
+        );
+
+        universe.add(particle);
+
+        const velocity = new THREE.Vector3(
+            (Math.random() - .5) * .15,
+            -Math.random() * .12,
+            (Math.random() - .5) * .15
+        );
+
+        let life = 0;
+
+        const fall = setInterval(() => {
+            particle.position.add(velocity);
+            particle.rotation.x += .08;
+            particle.rotation.y += .1;
+            life++;
+
+            if (life > 140) {
+                clearInterval(fall);
+                universe.remove(particle);
+            }
+        }, 25);
+    }
+}
+
+// REPLAY
+document.getElementById('replayBtn').addEventListener('click', () => {
+    location.reload();
+});
+
+// ANIMATION LOOP
+function animate() {
+    requestAnimationFrame(animate);
+
+    animationTime += .01;
+
+    // FLOATING CRYSTALS
+    floatingCrystals.forEach((crystal, i) => {
+        crystal.rotation.x += .006;
+        crystal.rotation.y += .012;
+        crystal.position.y += Math.sin(animationTime + i) * .003;
+    });
+
+    // STARS
+    starsA.rotation.y += .00012;
+    starsB.rotation.y -= .00008;
+
+    // PARTICLES
+    [magicBlue, magicPurple, magicGold, waterSparkles].forEach(system => {
+        const positions = system.points.geometry.attributes.position.array;
+
+        for (let i = 0; i < positions.length; i += 3) {
+            positions[i + 1] += system.speeds[i / 3];
+
+            if (positions[i + 1] > 40) {
+                positions[i + 1] = -15;
+            }
         }
 
-    }, 250);
+        system.points.geometry.attributes.position.needsUpdate = true;
+    });
 
+    // SHOOTING STARS
+    shootingStars.forEach((star, i) => {
+        star.position.x += .13;
+        star.position.y -= .055;
+
+        if (star.position.x > 65) {
+            star.position.x = -65;
+            star.position.y = Math.random() * 30;
+        }
+    });
+
+    // RUNE ROTATION
+    runes.forEach((rune, i) => {
+        rune.rotation.x += .01;
+        rune.rotation.y += .015;
+        rune.position.y += Math.sin(animationTime + i) * .005;
+    });
+
+    // BOAT JOURNEY
+    const journey = started ? progress : 0;
+
+    boat.position.set(
+        Math.sin(animationTime * .5) * .3,
+        .1 + Math.sin(animationTime * 1.5) * .12,
+        -journey * 105
+    );
+
+    boat.rotation.z = Math.sin(animationTime) * .025;
+    boat.rotation.x = Math.sin(animationTime * .7) * .015;
+
+    // CHARACTER MOVEMENT
+    character.rotation.y = Math.sin(animationTime * .5) * .08;
+
+    // CAMERA FOLLOWS BOAT
+    const cameraX = Math.sin(animationTime * .4) * .8;
+    const cameraY = 7 + Math.sin(animationTime * .5) * .25;
+
+    camera.position.x += (cameraX - camera.position.x) * .025;
+    camera.position.y += (cameraY - camera.position.y) * .025;
+    camera.position.z += (boat.position.z + 18 - camera.position.z) * .025;
+
+    lookTarget.set(
+        0,
+        3,
+        boat.position.z - 18
+    );
+
+    camera.lookAt(lookTarget);
+
+    // GATE GLOW
+    gateGlow.intensity = 35 + Math.sin(animationTime * 2) * 15;
+
+    // WATER ANIMATION
+    const waterPositions = water.geometry.attributes.position.array;
+
+    for (let i = 0; i < waterPositions.length; i += 3) {
+        const x = waterPositions[i];
+        const y = waterPositions[i + 1];
+
+        waterPositions[i + 2] =
+            Math.sin(x * .5 + animationTime * 2) * .12 +
+            Math.cos(y * .3 + animationTime) * .13;
+    }
+
+    water.geometry.attributes.position.needsUpdate = true;
+    water.geometry.computeVertexNormals();
+
+    // FINAL CHALLENGE APPEARS NEAR PALACE
+    if (started && journey > .83 && !unlocked) {
+        document.getElementById('challenge').style.display = 'flex';
+        document.getElementById('hint').style.opacity = '0';
+    }
+
+    renderer.render(scene, camera);
 }
 
-/* ================= FLOATING HEARTS ================= */
+animate();
 
-function createHeart() {
+// RESPONSIVE
+window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
 
-    const heart = document.createElement("div");
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+});
 
-    heart.className = "heart";
-    heart.textContent = Math.random() > 0.5 ? "💙" : "✨";
+// MAGICAL CURSOR ANIMATION
+const magicCursor = document.getElementById('magicCursor');
 
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (12 + Math.random() * 20) + "px";
-    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+let mouseX = 0;
+let mouseY = 0;
+let cursorX = 0;
+let cursorY = 0;
 
-    document.body.appendChild(heart);
+window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
 
-    setTimeout(() => heart.remove(), 10000);
+    const dot = document.createElement('div');
+    dot.className = 'cursorDot';
+    dot.style.left = mouseX + 'px';
+    dot.style.top = mouseY + 'px';
+    document.body.appendChild(dot);
 
+    setTimeout(() => dot.remove(), 300);
+
+    if (Math.random() > .55) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'cursorSpark';
+        sparkle.style.left = mouseX + (Math.random() * 16 - 8) + 'px';
+        sparkle.style.top = mouseY + (Math.random() * 16 - 8) + 'px';
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => sparkle.remove(), 800);
+    }
+});
+
+function animateCursor() {
+    cursorX += (mouseX - cursorX) * .2;
+    cursorY += (mouseY - cursorY) * .2;
+
+    magicCursor.style.left = cursorX + 'px';
+    magicCursor.style.top = cursorY + 'px';
+
+    requestAnimationFrame(animateCursor);
 }
 
-setInterval(createHeart, 700);
+animateCursor();
 
+// CLICK SPARKLE BURST
+window.addEventListener('click', (e) => {
+    for (let i = 0; i < 12; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'cursorSpark';
+
+        sparkle.style.left = e.clientX + 'px';
+        sparkle.style.top = e.clientY + 'px';
+
+        sparkle.animate([
+            { transform: 'translate(0,0) scale(1)', opacity: 1 },
+            {
+                transform: `translate(${Math.random()*100-50}px,${Math.random()*100-50}px) scale(0)`,
+                opacity: 0
+            }
+        ], {
+            duration: 700,
+            easing: 'ease-out'
+        });
+
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 750);
+    }
+});    
 </script>
 
 </body>
