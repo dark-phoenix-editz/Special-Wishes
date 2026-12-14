@@ -209,6 +209,54 @@ canvas {
     opacity: 1;
 }
 
+#letterBackground {
+    position: absolute;
+    inset: -12px;
+    width: calc(100% + 24px);
+    height: calc(100% + 24px);
+    object-fit: cover;
+    object-position: center 35%;
+    filter: blur(7px);
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 1.6s ease;
+    z-index: 0;
+}
+
+#letter.show #letterBackground {
+    opacity: 0.34;
+}
+
+.letterShade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(1, 9, 31, .76), rgba(4, 20, 55, .82));
+    z-index: 0;
+}
+
+.letterBox {
+    position: relative;
+    z-index: 1;
+}
+
+#musicToggle {
+    display: block;
+    margin: 14px auto 0;
+    padding: 9px 20px;
+    color: #c9edff;
+    background: #06244dcc;
+    border: 1px solid #79cfff88;
+    border-radius: 25px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    font-size: 11px;
+    box-shadow: 0 0 16px #008cff33;
+}
+
+#musicToggle:hover {
+    box-shadow: 0 0 25px #16baff88;
+}
+
 .letterBox {
     width: min(650px, 95vw);
     max-height: 85vh;
@@ -390,6 +438,8 @@ canvas {
 </div>
 
 <div id="letter">
+    <img id="letterBackground" src="birthday-photo.jpeg" alt="" aria-hidden="true">
+    <div class="letterShade" aria-hidden="true"></div>
     <div class="letterBox">
         <div style="font-size:35px;margin-bottom:12px">
             🌌 ✨ 💙 ✨ 🌌
@@ -402,8 +452,11 @@ canvas {
         <button id="replayBtn">
             EXPERIENCE THE MAGIC AGAIN
         </button>
+        <button id="musicToggle" type="button">♫ PLAY MUSIC</button>
     </div>
 </div>
+
+<audio id="birthdayMusic" src="Kannukulle.mp3" preload="auto" loop></audio>
 
 <script type="importmap">
 {
@@ -1168,14 +1221,43 @@ function burstMagic() {
 
 function showLetter() {
     const letter = document.getElementById('letter');
+    const music = document.getElementById('birthdayMusic');
+    const musicButton = document.getElementById('musicToggle');
 
     letter.style.display = 'flex';
+
+    // Start the selected background music when the birthday letter opens.
+    music.volume = 0.55;
+    music.play().then(() => {
+        musicButton.textContent = '♫ MUSIC ON — MUTE';
+    }).catch(() => {
+        // Some browsers may block playback until the visitor taps the music button.
+        musicButton.textContent = '♫ PLAY MUSIC';
+    });
 
     setTimeout(() => {
         letter.classList.add('show');
         typeWish();
     }, 100);
 }
+
+// Music control for browsers that block automatic playback.
+document.getElementById('musicToggle').addEventListener('click', async () => {
+    const music = document.getElementById('birthdayMusic');
+    const button = document.getElementById('musicToggle');
+
+    if (music.paused) {
+        try {
+            await music.play();
+            button.textContent = '♫ MUSIC ON — MUTE';
+        } catch (error) {
+            button.textContent = '♫ AUDIO UNAVAILABLE';
+        }
+    } else {
+        music.pause();
+        button.textContent = '♫ PLAY MUSIC';
+    }
+});
 
 const wish = `Dear ${birthdayName},
 
